@@ -22,7 +22,6 @@
             background-color: #f1f5f9;
             user-select: none;
         }
-        /* 스크롤바 커스텀 */
         ::-webkit-scrollbar {
             width: 6px;
         }
@@ -50,9 +49,8 @@
 </head>
 <body class="min-h-screen flex items-center justify-center p-0 sm:p-4">
 
-    <!-- 메인 앱 컨테이너 (모바일 뱅킹 앱 비율) -->
     <div class="w-full max-w-md bg-white sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col h-screen sm:h-[820px] border border-slate-200 relative">
-        
+
         <!-- 상단 헤더 -->
         <header class="px-5 py-4 bg-white border-b border-slate-100 flex items-center justify-between z-10">
             <div class="flex items-center gap-2">
@@ -62,12 +60,11 @@
                 <div>
                     <h1 class="font-bold text-slate-800 text-base leading-tight">우리반 똑똑뱅크</h1>
                     <p class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1" id="syncStatusText">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> 실시간 동기화 연결 중...
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> 실시간 동기화 연결됨
                     </p>
                 </div>
             </div>
 
-            <!-- 모드 전환 및 사용자 선택 -->
             <div class="flex items-center gap-2">
                 <button id="modeToggleBtn" onclick="handleTeacherModeClick()" class="px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex items-center gap-1">
                     <i data-lucide="lock" id="modeBtnIcon" class="w-3.5 h-3.5"></i>
@@ -76,7 +73,7 @@
             </div>
         </header>
 
-        <!-- 학생 계정 전환 바 (학생 모드일 때만 표시) -->
+        <!-- 학생 계정 전환 바 -->
         <div id="studentSelectorBar" class="hidden bg-slate-50 px-5 py-2.5 border-b border-slate-100 flex items-center justify-between">
             <span class="text-xs font-semibold text-slate-600 flex items-center gap-1.5">
                 <i data-lucide="shield-check" class="w-4 h-4 text-blue-600"></i>
@@ -90,7 +87,7 @@
         <!-- 메인 스크롤 영역 -->
         <main class="flex-1 overflow-y-auto p-5 space-y-5 bg-slate-50/50" id="mainContent">
 
-            <!-- ================= 학생 개인 로그인 잠금 화면 ================= -->
+            <!-- 학생 개인 로그인 화면 -->
             <div id="studentLoginView" class="h-full flex flex-col justify-center py-4 animate-slide-up">
                 <div class="bg-white rounded-3xl border border-slate-200 p-6 shadow-md space-y-5 text-center">
                     <div class="w-14 h-14 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto shadow-xs">
@@ -104,9 +101,7 @@
                     <div class="text-left space-y-3">
                         <div>
                             <label class="block text-xs font-bold text-slate-600 mb-1">학생 이름 선택</label>
-                            <select id="loginStudentSelect" onchange="onLoginStudentSelectChange()" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm font-bold rounded-xl px-3.5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                                <!-- JS로 동적 렌더링 -->
-                            </select>
+                            <select id="loginStudentSelect" onchange="onLoginStudentSelectChange()" class="w-full bg-slate-50 border border-slate-200 text-slate-800 text-sm font-bold rounded-xl px-3.5 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
                         </div>
 
                         <div id="loginPinStatusBanner" class="text-[11px] bg-blue-50 text-blue-700 p-2.5 rounded-xl font-medium">
@@ -130,11 +125,9 @@
                     </div>
                 </div>
             </div>
-            
-            <!-- ================= 학생 모드 화면 ================= -->
+
+            <!-- 학생 모드 화면 -->
             <div id="studentView" class="hidden space-y-5">
-                
-                <!-- 내 계좌 카드 -->
                 <div class="card-gradient rounded-2xl p-6 text-white shadow-lg relative overflow-hidden">
                     <div class="absolute -right-6 -top-6 w-28 h-28 rounded-full bg-white/10"></div>
                     <div class="absolute -left-6 -bottom-10 w-32 h-32 rounded-full bg-blue-400/20"></div>
@@ -147,7 +140,7 @@
                                     <span class="inline-block px-2 py-0.5 rounded-md bg-emerald-400/25 text-emerald-100 text-[11px] font-bold">보통예금 연 1%</span>
                                 </div>
                                 <h2 class="text-lg font-bold flex items-center gap-1.5">
-                                    <span id="displayStudentName">원</span>의 통장
+                                    <span id="displayStudentName">학생</span>의 통장
                                 </h2>
                             </div>
                             <button onclick="copyAccountNumber()" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-lg flex items-center gap-1 transition">
@@ -168,7 +161,6 @@
                             </p>
                         </div>
 
-                        <!-- 빠른 액션 버튼 -->
                         <div class="grid grid-cols-4 gap-1.5 mt-5 pt-4 border-t border-white/15">
                             <button onclick="openTransferModal()" class="bg-white text-blue-700 hover:bg-blue-50 font-bold py-2.5 px-1.5 rounded-xl text-[11px] flex flex-col sm:flex-row items-center justify-center gap-1 shadow-sm transition active:scale-95">
                                 <i data-lucide="send" class="w-3.5 h-3.5"></i> 송금하기
@@ -186,7 +178,6 @@
                     </div>
                 </div>
 
-                <!-- 내 보유 주식 요약 배너 -->
                 <div id="activeStocksSection" class="hidden bg-gradient-to-r from-emerald-50 to-teal-50 rounded-2xl border border-emerald-200/80 p-4 shadow-sm space-y-2.5">
                     <div class="flex items-center justify-between">
                         <h3 class="font-bold text-emerald-950 text-xs flex items-center gap-1.5">
@@ -197,7 +188,6 @@
                     <div id="myStocksList" class="space-y-1.5"></div>
                 </div>
 
-                <!-- 가입 중인 예금/적금 미니 배너 -->
                 <div id="activeSavingsSection" class="hidden bg-gradient-to-r from-amber-50 to-orange-50 rounded-2xl border border-amber-200/80 p-4 shadow-sm space-y-2.5">
                     <div class="flex items-center justify-between">
                         <h3 class="font-bold text-amber-900 text-xs flex items-center gap-1.5">
@@ -208,7 +198,6 @@
                     <div id="mySavingsList" class="space-y-2"></div>
                 </div>
 
-                <!-- 수입/지출 미니 요약 -->
                 <div class="grid grid-cols-2 gap-3">
                     <div class="bg-white p-3.5 rounded-2xl border border-slate-100 shadow-sm flex items-center gap-3">
                         <div class="w-9 h-9 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
@@ -230,7 +219,7 @@
                     </div>
                 </div>
 
-                <!-- 거래 내역 섹션 -->
+                <!-- 최근 거래 내역 -->
                 <div class="bg-white rounded-2xl border border-slate-100 shadow-sm p-4">
                     <div class="flex items-center justify-between mb-3">
                         <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
@@ -247,14 +236,18 @@
                 </div>
             </div>
 
-            <!-- ================= 선생님(관리자) 모드 화면 ================= -->
+            <!-- 선생님(관리자) 모드 화면 -->
             <div id="teacherView" class="hidden space-y-5 animate-slide-up">
-                
-                <!-- 선생님 배너 -->
                 <div class="teacher-gradient rounded-2xl p-5 text-white shadow-md">
                     <div class="flex items-center justify-between mb-2 gap-1.5">
                         <span class="px-2.5 py-0.5 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold shrink-0">교사 관리자 모드</span>
                         <div class="flex items-center gap-1.5 flex-wrap justify-end">
+                            <button onclick="exportBackupJson()" class="text-xs bg-indigo-500 hover:bg-indigo-600 text-white px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 shadow-xs transition">
+                                <i data-lucide="download" class="w-3 h-3"></i> 백업 복사
+                            </button>
+                            <button onclick="openRestoreBackupModal()" class="text-xs bg-amber-500 hover:bg-amber-600 text-slate-950 px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 shadow-xs transition">
+                                <i data-lucide="upload" class="w-3 h-3"></i> 백업 복원
+                            </button>
                             <button onclick="forcePushStateToCloud()" class="text-xs bg-blue-500 hover:bg-blue-600 text-white px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 shadow-xs transition">
                                 <i data-lucide="cloud-upload" class="w-3 h-3"></i> 클라우드 즉시 전송
                             </button>
@@ -270,10 +263,9 @@
                         </div>
                     </div>
                     <h2 class="text-lg font-bold">학급 은행 중앙 통제실</h2>
-                    <p class="text-xs text-slate-300 mt-1">Firebase가 연결되면 명단·비밀번호·잔액이 디벗에 실시간 연동됩니다. 반영이 안 될 때는 <strong>[클라우드 즉시 전송]</strong>을 눌러주세요.</p>
+                    <p class="text-xs text-slate-300 mt-1">명단·비밀번호·잔액이 실시간으로 관리되며 언제든 백업 및 복원이 가능합니다.</p>
                 </div>
 
-                <!-- 일괄/개별 입출금 처리 폼 -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
                     <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
                         <i data-lucide="coins" class="w-4 h-4 text-amber-500"></i> 입금 / 출금 실행하기
@@ -309,7 +301,7 @@
                     <div class="flex flex-wrap gap-1.5">
                         <button type="button" onclick="fillAdminPreset(10000, '주간 직업 급여')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded-md font-medium">+10,000원 (급여)</button>
                         <button type="button" onclick="fillAdminPreset(2000, '발표 칭찬 보너스')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded-md font-medium">+2,000원 (칭찬)</button>
-                        <button type="button" onclick="fillAdminPreset(3000, '학급 세금 납부')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded-md font-medium">-3,000원 (세금)</button>
+                        <button type="button" onclick="fillAdminPreset(-3000, '학급 세금 납부')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-700 px-2 py-1 rounded-md font-medium">-3,000원 (세금)</button>
                     </div>
 
                     <button onclick="executeAdminTransaction()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition active:scale-98">
@@ -317,66 +309,12 @@
                     </button>
                 </div>
 
-                <!-- 보통예금 이자 일괄 지급 -->
-                <div class="bg-blue-50/80 rounded-2xl border border-blue-200 p-4 shadow-sm flex items-center justify-between gap-3">
-                    <div>
-                        <h3 class="font-bold text-blue-950 text-xs flex items-center gap-1">
-                            <i data-lucide="percent" class="w-4 h-4 text-blue-600"></i> 보통예금(입출금통장) 정기 이자 지급
-                        </h3>
-                        <p class="text-[11px] text-blue-800/80 mt-0.5">모든 학생의 현재 통장 잔액에 대해 <strong class="font-bold">1% 이자</strong>를 계산해 입금합니다.</p>
-                    </div>
-                    <button onclick="payDemandDepositInterest()" class="shrink-0 bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-2 rounded-xl text-xs shadow-xs transition active:scale-95">
-                        보통예금 이자 지급
-                    </button>
-                </div>
-
-                <!-- 예금/적금 만기 일괄 승인 및 개별 만기일 설정 -->
-                <div class="bg-amber-50/70 rounded-2xl border border-amber-200 p-4 shadow-sm space-y-3">
-                    <div class="flex items-center justify-between gap-3">
-                        <div>
-                            <h3 class="font-bold text-amber-950 text-xs flex items-center gap-1">
-                                <i data-lucide="calendar-check" class="w-4 h-4 text-amber-600"></i> 학급 예·적금 만기 도래 처리
-                            </h3>
-                            <p class="text-[11px] text-amber-800/80 mt-0.5">가입 일시를 확인하고 학생별 만기일을 지정하거나 전체 만기 승인할 수 있습니다.</p>
-                        </div>
-                        <button onclick="matureAllSavings()" class="shrink-0 bg-amber-500 hover:bg-amber-600 text-white font-bold px-3 py-2 rounded-xl text-xs shadow-xs transition active:scale-95">
-                            전체 만기 승인
-                        </button>
-                    </div>
-
-                    <div class="border-t border-amber-200/80 pt-3">
-                        <p class="text-[11px] font-bold text-amber-900 mb-2 flex items-center gap-1">
-                            <i data-lucide="clock" class="w-3.5 h-3.5"></i> 학생별 예·적금 가입 내역 및 만기일 설정
-                        </p>
-                        <div id="adminSavingsList" class="space-y-2 max-h-[260px] overflow-y-auto pr-1"></div>
-                    </div>
-                </div>
-
-                <!-- 학급 주식 시장 주가 변동 & 경제 뉴스 발표 -->
                 <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-3.5">
                     <div class="flex items-center justify-between">
                         <h3 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
                             <i data-lucide="trending-up" class="w-4 h-4 text-emerald-600"></i> 주식 시장 뉴스 발표 & 주가 조정
                         </h3>
                         <span class="text-[11px] text-slate-400 font-medium">5개 분야 상장</span>
-                    </div>
-
-                    <div class="bg-slate-900 text-white p-3.5 rounded-xl space-y-2.5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold text-emerald-400 flex items-center gap-1">
-                                <i data-lucide="globe" class="w-3.5 h-3.5"></i> 실제 한국 증시(KOSPI) 시세 연동
-                            </span>
-                            <span class="text-[10px] text-slate-400">실제 등락률(%) 비례 반영</span>
-                        </div>
-                        <button type="button" id="fetchRealKospiBtn" onclick="syncRealKoreanStockMarket()" class="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-3 rounded-lg text-xs flex items-center justify-center gap-1.5 transition active:scale-98">
-                            <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> 오늘의 실제 한국 증시 등락률 불러오기
-                        </button>
-                        <div class="flex items-center gap-1.5 pt-1 border-t border-slate-700/80">
-                            <input type="number" id="manualKospiRateInput" step="0.1" placeholder="코스피 등락률 직접입력 (예: 1.8 또는 -1.2)" class="flex-1 bg-slate-800 border border-slate-700 text-white placeholder-slate-400 rounded-lg px-2.5 py-1.5 text-[11px] focus:outline-none focus:ring-1 focus:ring-emerald-400">
-                            <button type="button" onclick="applyManualKospiRate()" class="shrink-0 bg-slate-700 hover:bg-slate-600 text-slate-100 font-bold px-2.5 py-1.5 rounded-lg text-[11px] transition">
-                                일괄 반영
-                            </button>
-                        </div>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
@@ -388,6 +326,7 @@
                             <label class="block text-xs font-semibold text-slate-600 mb-1">등락률 (%)</label>
                             <select id="adminStockChangeRate" class="w-full border border-slate-200 rounded-xl px-2.5 py-2 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500">
                                 <option value="20">📈 +20% (초대박 호재)</option>
+                                <option value="15">📈 +15% (호재 상승)</option>
                                 <option value="10" selected>📈 +10% (호재 상승)</option>
                                 <option value="5">📈 +5% (소폭 상승)</option>
                                 <option value="-5">📉 -5% (소폭 하락)</option>
@@ -402,2253 +341,646 @@
                         <input type="text" id="adminStockNewsInput" placeholder="예: 사성전자, 차세대 AI 반도체 대량 수주 성공!" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500">
                     </div>
 
-                    <div class="flex flex-wrap gap-1.5">
-                        <button type="button" onclick="fillStockNewsPreset('stk_1', 15, '사성전자, 차세대 AI 스마트폰 세계 판매 1위 달성!')" class="text-[10px] bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-2 py-1 rounded-md font-semibold">사성전자 +15%</button>
-                        <button type="button" onclick="fillStockNewsPreset('stk_2', 10, '현다이차, 한 번 충전으로 1000km 가는 전기차 공개')" class="text-[10px] bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-2 py-1 rounded-md font-semibold">현다이차 +10%</button>
-                        <button type="button" onclick="fillStockNewsPreset('stk_4', 20, '삼양식품맛, 해외 매운라면 열풍으로 공장 풀가동!')" class="text-[10px] bg-emerald-50 hover:bg-emerald-100 text-emerald-800 px-2 py-1 rounded-md font-semibold">삼양식품맛 +20%</button>
-                        <button type="button" onclick="fillStockNewsPreset('stk_5', -15, '셀트리온헬스, 신약 임상 시험 일정 일부 연기 발표')" class="text-[10px] bg-rose-50 hover:bg-rose-100 text-rose-700 px-2 py-1 rounded-md font-semibold">셀트리온헬스 -15%</button>
-                    </div>
-
-                    <button onclick="executeStockMarketUpdate()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs shadow-xs transition active:scale-98">
-                        뉴스 발표 및 주가 반영하기
+                    <button type="button" onclick="publishStockNews()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 rounded-xl text-xs transition">
+                        뉴스 발표 및 주가 반영
                     </button>
                 </div>
-
-                <!-- 전체 학생 계좌 현황판 -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-                    <div class="flex items-center justify-between mb-3">
-                        <h3 class="font-bold text-slate-800 text-sm">우리반 학생 잔액 현황 (실시간)</h3>
-                        <div class="flex items-center gap-2">
-                            <button onclick="openBulkStudentModal()" class="text-xs bg-blue-50 text-blue-600 px-2.5 py-1 rounded-lg font-bold hover:bg-blue-100 transition flex items-center gap-1">
-                                <i data-lucide="users" class="w-3.5 h-3.5"></i> 명단 일괄등록
-                            </button>
-                            <button onclick="openAddStudentModal()" class="text-xs text-slate-600 font-bold hover:underline flex items-center gap-0.5">
-                                <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> 1명 추가
-                            </button>
-                        </div>
-                    </div>
-                    <div id="adminStudentList" class="divide-y divide-slate-100"></div>
-                </div>
-
-                <!-- 학급 전체 실시간 거래 로그 -->
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm">
-                    <h3 class="font-bold text-slate-800 text-sm mb-3 flex items-center gap-1.5">
-                        <i data-lucide="activity" class="w-4 h-4 text-emerald-600"></i> 학급 전체 실시간 거래 기록
-                    </h3>
-                    <div id="adminAllTransactionsList" class="divide-y divide-slate-100 max-h-[240px] overflow-y-auto pr-1"></div>
-                </div>
-
             </div>
-
         </main>
 
-        <!-- ================= 모달 영역 ================= -->
-
-        <!-- 1. 송금하기 모달 -->
-        <div id="transferModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 animate-slide-up shadow-2xl">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-lg font-bold text-slate-800">친구에게 송금하기</h3>
-                    <button onclick="closeModal('transferModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-
-                <div class="bg-blue-50 p-3 rounded-xl flex justify-between items-center text-xs">
-                    <span class="text-blue-700 font-medium">출금 가능 잔액</span>
-                    <span id="modalAvailableBalance" class="font-bold text-blue-900 text-sm">100,000원</span>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">받는 친구 선택</label>
-                    <select id="transferRecipient" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-blue-500"></select>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">보낼 금액 (원)</label>
-                    <input type="number" id="transferAmount" placeholder="금액을 입력하세요" min="1" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-base font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    <div class="grid grid-cols-4 gap-1.5 mt-2">
-                        <button type="button" onclick="addTransferAmount(500)" class="py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold text-slate-700">+500원</button>
-                        <button type="button" onclick="addTransferAmount(1000)" class="py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold text-slate-700">+1,000원</button>
-                        <button type="button" onclick="addTransferAmount(5000)" class="py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold text-slate-700">+5,000원</button>
-                        <button type="button" onclick="setMaxTransferAmount()" class="py-1.5 bg-blue-50 hover:bg-blue-100 rounded-lg text-xs font-bold text-blue-600">전액</button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1.5">거래 메모 (선택)</label>
-                    <input type="text" id="transferMemo" placeholder="예: 알뜰시장 간식 구매, 빌린 돈 갚기" maxlength="20" class="w-full border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-
-                <button onclick="processTransfer()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl text-sm shadow-md transition active:scale-98 mt-2">
-                    송금 완료하기
-                </button>
-            </div>
-        </div>
-
-        <!-- 2. 학생 추가 모달 (교사용) -->
-        <div id="addStudentModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-            <div class="bg-white w-full max-w-sm rounded-3xl p-6 space-y-4 animate-slide-up shadow-2xl">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-bold text-slate-800">새 학생 계좌 개설</h3>
-                    <button onclick="closeModal('addStudentModal')" class="p-1 rounded-full hover:bg-slate-100 text-slate-500">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">학생 이름</label>
-                    <input type="text" id="newStudentName" placeholder="예: 홍길동" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">초기 지원금 (원)</label>
-                    <input type="number" id="newStudentInitialBalance" value="100000" step="1000" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <button onclick="addNewStudent()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-sm">
-                    계좌 개설하기
-                </button>
-            </div>
-        </div>
-
-        <!-- 3. 용돈기입장 / 소비 습관 분석 모달 -->
-        <div id="summaryModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-            <div class="bg-white w-full max-w-sm rounded-3xl p-6 space-y-4 animate-slide-up shadow-2xl">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-1.5">
-                        <i data-lucide="award" class="w-5 h-5 text-amber-500"></i> 나의 금융 리포트
-                    </h3>
-                    <button onclick="closeModal('summaryModal')" class="p-1 rounded-full hover:bg-slate-100 text-slate-500">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-                <div id="reportContent" class="bg-slate-50 p-4 rounded-2xl text-sm text-slate-700 space-y-2 leading-relaxed"></div>
-                <button onclick="closeModal('summaryModal')" class="w-full bg-slate-800 text-white font-bold py-2.5 rounded-xl text-sm">
-                    확인
-                </button>
-            </div>
-        </div>
-
-        <!-- 4. 선생님 비밀번호 인증 모달 -->
-        <div id="pinModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-            <div class="bg-white w-full max-w-xs rounded-3xl p-6 space-y-4 animate-slide-up shadow-2xl text-center">
+        <!-- 선생님 인증 모달 -->
+        <div id="teacherAuthModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+            <div class="w-full max-w-xs bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 text-center space-y-4 animate-slide-up">
                 <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto">
                     <i data-lucide="shield-alert" class="w-6 h-6"></i>
                 </div>
                 <div>
-                    <h3 class="text-base font-bold text-slate-800">선생님 인증</h3>
+                    <h3 class="text-base font-extrabold text-slate-900">선생님 인증</h3>
                     <p class="text-xs text-slate-500 mt-1">관리자 비밀번호를 입력하세요</p>
                 </div>
-                <input type="password" id="pinInput" maxlength="8" placeholder="••••" onkeydown="if(event.key==='Enter') verifyTeacherPin()" class="w-full text-center tracking-widest text-xl font-black border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-amber-500">
-                <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button onclick="closeModal('pinModal')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs">
-                        취소
-                    </button>
-                    <button onclick="verifyTeacherPin()" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-xl text-xs">
-                        확인
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 5. 선생님 비밀번호 변경 모달 -->
-        <div id="changePinModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-            <div class="bg-white w-full max-w-xs rounded-3xl p-6 space-y-4 animate-slide-up shadow-2xl text-center">
-                <h3 class="text-base font-bold text-slate-800">새 비밀번호 설정</h3>
-                <p class="text-xs text-slate-500">4자리 이상 숫자 또는 문자를 입력하세요.</p>
-                <input type="password" id="newPinInput" maxlength="8" placeholder="새 비밀번호" class="w-full text-center tracking-widest text-lg font-bold border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <input type="password" id="teacherPinInput" inputmode="numeric" placeholder="••••" onkeydown="if(event.key==='Enter') verifyTeacherPin()" class="w-full text-center tracking-widest text-lg font-black border border-slate-200 rounded-xl px-3 py-2.5 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <p id="teacherPinError" class="hidden text-xs font-bold text-rose-600">비밀번호가 올바르지 않습니다.</p>
                 <div class="grid grid-cols-2 gap-2">
-                    <button onclick="closeModal('changePinModal')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs">취소</button>
-                    <button onclick="saveNewPin()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2.5 rounded-xl text-xs">저장하기</button>
+                    <button type="button" onclick="closeTeacherAuthModal()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs">취소</button>
+                    <button type="button" onclick="verifyTeacherPin()" class="py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs">확인</button>
                 </div>
             </div>
         </div>
 
-        <!-- 8. 금융상품(예금·적금) 가입 및 관리 모달 -->
-        <div id="savingsModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-6 space-y-4 animate-slide-up shadow-2xl max-h-[88vh] overflow-y-auto">
-                <div class="flex items-center justify-between">
+        <!-- 우리반 모의 증권거래소 모달 -->
+        <div id="stockModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+            <div class="w-full max-w-md max-h-[92vh] bg-white rounded-3xl shadow-2xl border border-slate-200 flex flex-col overflow-hidden animate-slide-up">
+                <div class="px-5 pt-5 pb-3.5 bg-white border-b border-slate-100 flex items-start justify-between gap-3">
                     <div>
-                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-1.5">
-                            <i data-lucide="landmark" class="w-5 h-5 text-blue-600"></i> 우리반 금융상품 마켓
-                        </h3>
-                        <p class="text-xs text-slate-500">돈을 저축하고 만기 이자를 받아보세요!</p>
+                        <h2 class="text-lg font-extrabold text-slate-900 flex items-center gap-1.5">
+                            <span class="text-emerald-600">📈</span> 우리반 모의 증권거래소
+                        </h2>
+                        <p class="text-xs text-slate-500 mt-0.5">경제 뉴스를 읽고 유망한 기업에 투자해 보세요!</p>
                     </div>
-                    <button onclick="closeModal('savingsModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
-                        <i data-lucide="x" class="w-5 h-5"></i>
+                    <button type="button" onclick="closeStockModal()" class="w-8 h-8 rounded-full text-slate-400 hover:text-slate-700 hover:bg-slate-100 flex items-center justify-center text-lg font-bold transition">
+                        ✕
                     </button>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div id="prodCard-deposit" onclick="selectSavingsProduct('deposit')" class="cursor-pointer p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50/70 transition">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="px-2 py-0.5 rounded-md bg-blue-600 text-white text-[10px] font-bold">정기예금</span>
-                            <span class="text-blue-700 font-black text-sm">연 2.8%</span>
-                        </div>
-                        <h4 class="font-bold text-slate-800 text-sm">튼튼 정기예금</h4>
-                        <p class="text-[11px] text-slate-500 mt-1 leading-snug">목돈을 한 번에 맡기고 만기 시 2.8% 이자 지급</p>
+                <div class="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-50/50">
+                    <!-- 속보 배너 -->
+                    <div class="rounded-2xl bg-slate-950 text-white px-4 py-3 flex items-center gap-2.5 shadow-xs">
+                        <span class="px-2 py-0.5 rounded-md bg-rose-600 text-white text-[11px] font-extrabold shrink-0">속보</span>
+                        <p id="stockBreakingNewsText" class="text-xs font-bold leading-snug text-slate-100">
+                            우리반 증권시장이 개장했습니다! 5개 대표 기업의 주가를 확인해 보세요.
+                        </p>
                     </div>
 
-                    <div id="prodCard-installment" onclick="selectSavingsProduct('installment')" class="cursor-pointer p-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 transition">
-                        <div class="flex items-center justify-between mb-1">
-                            <span class="px-2 py-0.5 rounded-md bg-emerald-600 text-white text-[10px] font-bold">정기적금</span>
-                            <span class="text-emerald-700 font-black text-sm">연 3%</span>
-                        </div>
-                        <h4 class="font-bold text-slate-800 text-sm">꿈나무 정기적금</h4>
-                        <p class="text-[11px] text-slate-500 mt-1 leading-snug">가입 후에도 꾸준히 돈을 모아 만기 시 3% 이자 지급</p>
-                    </div>
-                </div>
-
-                <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/80 space-y-3">
-                    <div class="flex justify-between items-center text-xs">
-                        <span class="text-slate-500 font-medium">내 입출금통장 잔액</span>
-                        <span id="savingsAvailableBalance" class="font-bold text-slate-800">0원</span>
+                    <!-- 내 통장 주문 가능 금액 -->
+                    <div class="rounded-2xl bg-blue-50/90 border border-blue-100 px-4 py-3 flex items-center justify-between">
+                        <span class="text-xs font-bold text-blue-700">내 통장 주문 가능 금액</span>
+                        <span id="stockAvailableBalance" class="text-sm font-black text-blue-800">0원</span>
                     </div>
 
-                    <div>
-                        <label class="block text-xs font-bold text-slate-600 mb-1">저축할 금액 (원)</label>
-                        <input type="number" id="savingsAmountInput" oninput="updateInterestPreview()" placeholder="예: 10000" step="1000" min="1000" class="w-full border border-slate-200 bg-white rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
-                        <div class="grid grid-cols-3 gap-1.5 mt-1.5">
-                            <button type="button" onclick="setSavingsQuickAmount(5000)" class="py-1 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg text-[11px] font-bold text-slate-600">+5,000원</button>
-                            <button type="button" onclick="setSavingsQuickAmount(10000)" class="py-1 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg text-[11px] font-bold text-slate-600">+10,000원</button>
-                            <button type="button" onclick="setSavingsQuickAmount(20000)" class="py-1 bg-white border border-slate-200 hover:bg-slate-100 rounded-lg text-[11px] font-bold text-slate-600">+20,000원</button>
+                    <!-- 5개 상장 기업 리스트 -->
+                    <div id="stockMarketList" class="space-y-2.5"></div>
+
+                    <!-- 선택 종목 매수/매도 패널 -->
+                    <div id="stockOrderBox" class="rounded-2xl bg-white border border-slate-200 p-4 shadow-xs space-y-3.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <p id="selectedStockSector" class="text-[11px] font-medium text-slate-400">인터넷 포털 · 웹툰</p>
+                                <h3 id="selectedStockName" class="text-base font-extrabold text-slate-900">네이버</h3>
+                            </div>
+                            <div class="text-right">
+                                <p class="text-sm font-black text-slate-900"><span id="selectedStockPrice">6,000</span>원 <span class="text-xs font-bold text-slate-500">/ 1주</span></p>
+                                <p class="text-xs font-bold text-emerald-600 mt-0.5">보유: <span id="selectedStockOwned">0</span>주</p>
+                            </div>
                         </div>
-                    </div>
 
-                    <div class="bg-white p-3 rounded-xl border border-blue-100 space-y-1 text-xs">
-                        <div class="flex justify-between text-slate-500">
-                            <span>적용 금리 (만기 시)</span>
-                            <span id="previewRateText" class="font-bold text-blue-600">2.8%</span>
+                        <div class="grid grid-cols-2 gap-2">
+                            <button type="button" id="stockTabBuy" onclick="setStockOrderSide('buy')" class="py-2.5 rounded-xl text-xs font-extrabold bg-rose-600 text-white shadow-xs transition">
+                                매수 (주식 사기)
+                            </button>
+                            <button type="button" id="stockTabSell" onclick="setStockOrderSide('sell')" class="py-2.5 rounded-xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition">
+                                매도 (주식 팔기)
+                            </button>
                         </div>
-                        <div class="flex justify-between text-slate-500">
-                            <span>예상 세전 이자</span>
-                            <span id="previewInterestText" class="font-bold text-emerald-600">+0원</span>
-                        </div>
-                        <div class="flex justify-between pt-1.5 border-t border-slate-100 text-sm font-extrabold text-slate-800">
-                            <span>만기 예상 수령액</span>
-                            <span id="previewTotalText" class="text-blue-700">0원</span>
-                        </div>
-                    </div>
 
-                    <button onclick="subscribeSavingsProduct()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition active:scale-98">
-                        이 상품으로 가입하기
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 9. 우리반 모의 주식 거래소 모달 -->
-        <div id="stockModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
-            <div class="bg-white w-full max-w-md rounded-t-3xl sm:rounded-3xl p-5 space-y-4 animate-slide-up shadow-2xl max-h-[90vh] overflow-y-auto">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <h3 class="text-lg font-bold text-slate-800 flex items-center gap-1.5">
-                            <i data-lucide="trending-up" class="w-5 h-5 text-emerald-600"></i> 우리반 모의 증권거래소
-                        </h3>
-                        <p class="text-xs text-slate-500">경제 뉴스를 읽고 유망한 기업에 투자해 보세요!</p>
-                    </div>
-                    <button onclick="closeModal('stockModal')" class="p-1.5 rounded-full hover:bg-slate-100 text-slate-500">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-
-                <div class="bg-slate-900 text-white p-3 rounded-2xl flex items-start gap-2.5">
-                    <span class="px-2 py-0.5 rounded bg-rose-500 text-[10px] font-black shrink-0 mt-0.5">속보</span>
-                    <p id="latestStockNewsBanner" class="text-xs font-medium leading-snug text-slate-100">
-                        우리반 증권시장이 개장했습니다! 5개 대표 기업의 주가를 확인해 보세요.
-                    </p>
-                </div>
-
-                <div class="bg-blue-50 px-3.5 py-2.5 rounded-xl flex justify-between items-center text-xs">
-                    <span class="text-blue-700 font-semibold">내 통장 주문 가능 금액</span>
-                    <span id="stockAvailableBalance" class="font-extrabold text-blue-900 text-sm">0원</span>
-                </div>
-
-                <div id="stockMarketList" class="space-y-2.5"></div>
-
-                <div id="stockOrderPanel" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
-                    <div class="flex items-center justify-between">
                         <div>
-                            <span id="orderStockSector" class="text-[10px] font-bold text-slate-500">반도체·AI</span>
-                            <h4 id="orderStockName" class="font-extrabold text-slate-800 text-sm">사성전자</h4>
+                            <div class="flex items-center justify-between text-xs mb-1.5">
+                                <span class="font-bold text-slate-600">주문 수량 (주)</span>
+                                <span class="font-extrabold text-slate-900">총 <span id="stockOrderTotal">6,000</span>원</span>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="stepStockQty(-1)" class="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-base flex items-center justify-center shrink-0">
+                                    -
+                                </button>
+                                <input type="number" id="stockOrderQtyInput" min="1" value="1" oninput="updateStockOrderSummary()" class="flex-1 min-w-0 h-10 rounded-xl border border-slate-200 bg-white text-center text-sm font-black text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                <button type="button" onclick="stepStockQty(1)" class="w-10 h-10 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-bold text-base flex items-center justify-center shrink-0">
+                                    +
+                                </button>
+                                <button type="button" onclick="setMaxStockQty()" class="h-10 px-3 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-700 font-extrabold text-xs shrink-0 transition">
+                                    최대
+                                </button>
+                            </div>
                         </div>
-                        <div class="text-right">
-                            <p id="orderStockPrice" class="font-black text-slate-900 text-sm">10,000원</p>
-                            <p id="orderStockOwned" class="text-[11px] text-emerald-600 font-bold">보유: 0주</p>
-                        </div>
-                    </div>
 
-                    <div class="grid grid-cols-2 gap-1.5">
-                        <button type="button" id="orderTabBuy" onclick="setStockOrderSide('buy')" class="py-2 rounded-xl font-bold text-xs bg-rose-600 text-white shadow-xs">
-                            매수 (주식 사기)
+                        <button type="button" id="stockExecuteOrderBtn" onclick="executeStockOrder()" class="w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-sm transition active:scale-98">
+                            매수 주문 실행하기
                         </button>
-                        <button type="button" id="orderTabSell" onclick="setStockOrderSide('sell')" class="py-2 rounded-xl font-bold text-xs bg-white border border-slate-200 text-slate-600">
-                            매도 (주식 팔기)
-                        </button>
                     </div>
-
-                    <div>
-                        <div class="flex justify-between text-xs mb-1">
-                            <span class="font-bold text-slate-600">주문 수량 (주)</span>
-                            <span id="orderTotalCostText" class="font-extrabold text-slate-800">총 0원</span>
-                        </div>
-                        <div class="flex items-center gap-2">
-                            <button type="button" onclick="adjustStockQty(-1)" class="w-9 h-9 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-100">-</button>
-                            <input type="number" id="stockQtyInput" value="1" min="1" oninput="updateStockOrderSummary()" class="flex-1 text-center border border-slate-200 bg-white rounded-xl py-2 text-sm font-black focus:outline-none focus:ring-2 focus:ring-blue-500">
-                            <button type="button" onclick="adjustStockQty(1)" class="w-9 h-9 rounded-xl bg-white border border-slate-200 font-bold text-slate-700 hover:bg-slate-100">+</button>
-                            <button type="button" onclick="setMaxStockQty()" class="px-2.5 h-9 rounded-xl bg-blue-100 text-blue-700 font-bold text-xs hover:bg-blue-200">최대</button>
-                        </div>
-                    </div>
-
-                    <button id="submitStockOrderBtn" onclick="executeStockOrder()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition active:scale-98">
-                        매수 주문 실행하기
-                    </button>
                 </div>
             </div>
         </div>
 
-        <!-- 7. 우리반 명단 일괄 등록 모달 -->
-        <div id="bulkStudentModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-            <div class="bg-white w-full max-w-sm rounded-3xl p-6 space-y-4 animate-slide-up shadow-2xl">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-bold text-slate-800">우리반 명단 한 번에 등록</h3>
-                    <button onclick="closeModal('bulkStudentModal')" class="p-1 rounded-full hover:bg-slate-100 text-slate-500">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-                <p class="text-xs text-slate-500 leading-relaxed">
-                    엑셀이나 출석부에서 학생 이름을 복사해 붙여넣으세요. (줄바꿈 또는 쉼표로 구분)
-                </p>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">학생 이름 목록</label>
-                    <textarea id="bulkStudentNames" rows="5" placeholder="원&#10;개똥이&#10;로또당첨&#10;브롤" class="w-full border border-slate-200 rounded-xl p-3 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                </div>
-                <div>
-                    <label class="block text-xs font-bold text-slate-600 mb-1">1인당 초기 지원금 (원)</label>
-                    <input type="number" id="bulkInitialBalance" value="100000" step="1000" class="w-full border border-slate-200 rounded-xl px-3 py-2 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-blue-500">
-                </div>
-                <label class="flex items-center gap-2 text-xs text-slate-700 font-medium cursor-pointer bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-                    <input type="checkbox" id="replaceExistingStudents" checked class="rounded text-blue-600 focus:ring-blue-500">
-                    <span>기존 샘플 학생 명단을 지우고 새 명단으로 교체</span>
-                </label>
-                <button onclick="processBulkStudents()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm shadow-sm">
-                    명단 일괄 개설하기
-                </button>
-            </div>
-        </div>
-
-        <!-- 6. 데이터 초기화 확인 모달 -->
-        <div id="resetConfirmModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-            <div class="bg-white w-full max-w-xs rounded-3xl p-6 space-y-4 animate-slide-up shadow-2xl text-center">
-                <div class="w-12 h-12 rounded-2xl bg-rose-100 text-rose-600 flex items-center justify-center mx-auto">
-                    <i data-lucide="alert-triangle" class="w-6 h-6"></i>
-                </div>
-                <div>
-                    <h3 class="text-base font-bold text-slate-800">전체 데이터를 초기화할까요?</h3>
-                    <p class="text-xs text-slate-500 mt-1">모든 학생의 잔액과 거래 기록이 초기 상태로 되돌아갑니다.</p>
-                </div>
-                <div class="grid grid-cols-2 gap-2">
-                    <button onclick="closeModal('resetConfirmModal')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-xs">
-                        취소
-                    </button>
-                    <button onclick="confirmResetAllData()" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-2.5 rounded-xl text-xs">
-                        초기화 실행
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- 10. 학생용 배포 링크/코드 직접 입력 모달 -->
-        <div id="importRosterModal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-xs z-50 flex items-center justify-center p-4">
-            <div class="bg-white w-full max-w-sm rounded-3xl p-6 space-y-4 animate-slide-up shadow-2xl">
-                <div class="flex items-center justify-between">
-                    <h3 class="text-base font-bold text-slate-800">우리반 명단 불러오기</h3>
-                    <button onclick="closeModal('importRosterModal')" class="p-1 rounded-full hover:bg-slate-100 text-slate-500">
-                        <i data-lucide="x" class="w-5 h-5"></i>
-                    </button>
-                </div>
-                <p class="text-xs text-slate-500 leading-relaxed">
-                    선생님이 보내주신 <strong>배포 링크 전체</strong>를 아래에 붙여넣으면 우리반 이름으로 바로 바뀝니다.
-                </p>
-                <textarea id="importRosterInput" rows="3" placeholder="https://...#roster=..." class="w-full border border-slate-200 rounded-xl p-3 text-xs focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-                <button onclick="applyManualRosterLink()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm">
-                    우리반 명단 적용하기
-                </button>
-            </div>
-        </div>
-
-        <!-- 커스텀 토스트 알림창 -->
-        <div id="toastBox" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-slate-800 text-white px-4 py-2.5 rounded-full text-xs font-bold shadow-lg flex items-center gap-2 transition-all">
-            <i data-lucide="info" class="w-4 h-4 text-blue-400"></i>
-            <span id="toastMessage">알림 메시지</span>
-        </div>
-
+        <!-- 안내 토스트 -->
+        <div id="toastBanner" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-xs font-bold text-white bg-slate-900 shadow-lg"></div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, setDoc, onSnapshot, runTransaction } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    <script>
+        const STORAGE_KEY = 'smartbank_class_state_v1';
 
         const DEFAULT_STOCKS = [
-            { id: 'stk_1', name: '사성전자', realTicker: '005930.KS', realName: '삼성전자', sector: '반도체 · AI 스마트폰', price: 10000, prevPrice: 10000, lastChangeRate: 0 },
-            { id: 'stk_2', name: '현다이차', realTicker: '005380.KS', realName: '현대차', sector: '친환경 전기차 · 로봇', price: 8000, prevPrice: 8000, lastChangeRate: 0 },
-            { id: 'stk_3', name: '네이바', realTicker: '035420.KS', realName: 'NAVER', sector: '인터넷 포털 · 웹툰', price: 6000, prevPrice: 6000, lastChangeRate: 0 },
-            { id: 'stk_4', name: '삼양식품맛', realTicker: '003230.KS', realName: '삼양식품', sector: 'K-푸드 · 라면/스낵', price: 5000, prevPrice: 5000, lastChangeRate: 0 },
-            { id: 'stk_5', name: '셀트리온헬스', realTicker: '068270.KS', realName: '셀트리온', sector: '바이오 · 신약 개발', price: 7000, prevPrice: 7000, lastChangeRate: 0 }
+            { id: 'stk_1', name: '사성전자', sector: '반도체 · AI 스마트폰', price: 10000, changeRate: 0 },
+            { id: 'stk_2', name: '현다이차', sector: '친환경 전기차 · 로봇', price: 8000, changeRate: 0 },
+            { id: 'stk_3', name: '네이버', sector: '인터넷 포털 · 웹툰', price: 6000, changeRate: 0 },
+            { id: 'stk_4', name: '삼양식품맛', sector: 'K-푸드 · 라면/스낵', price: 5000, changeRate: 0 },
+            { id: 'stk_5', name: '셀트리온헬스', sector: '바이오 · 신약 개발', price: 7000, changeRate: 0 }
         ];
 
-        const DEFAULT_DATA = {
-            teacherPin: '1234',
-            students: [
-                { id: 'stu_1', name: '원', accountNumber: '1004-52-0001', balance: 100000 },
-                { id: 'stu_2', name: '개똥이', accountNumber: '1004-52-0002', balance: 100000 },
-                { id: 'stu_3', name: '로또당첨', accountNumber: '1004-52-0003', balance: 100000 },
-                { id: 'stu_4', name: '브롤', accountNumber: '1004-52-0004', balance: 100000 },
-                { id: 'stu_5', name: '흑돼지', accountNumber: '1004-52-0005', balance: 100000 },
-                { id: 'stu_6', name: '스타즈', accountNumber: '1004-52-0006', balance: 100000 }
-            ],
-            savings: [],
-            stocks: JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
-            holdings: [],
-            latestStockNews: '우리반 증권시장이 개장했습니다! 5개 대표 기업의 주가를 확인해 보세요.',
-            transactions: [
-                { id: 'tx_1', studentId: 'stu_1', type: 'in', amount: 100000, counterparty: '우리반 중앙은행', memo: '학기 초 기본 지원금', timestamp: '09:00' },
-                { id: 'tx_2', studentId: 'stu_2', type: 'in', amount: 100000, counterparty: '우리반 중앙은행', memo: '학기 초 기본 지원금', timestamp: '09:00' },
-                { id: 'tx_3', studentId: 'stu_3', type: 'in', amount: 100000, counterparty: '우리반 중앙은행', memo: '학기 초 기본 지원금', timestamp: '09:00' },
-                { id: 'tx_4', studentId: 'stu_4', type: 'in', amount: 100000, counterparty: '우리반 중앙은행', memo: '학기 초 기본 지원금', timestamp: '09:00' },
-                { id: 'tx_5', studentId: 'stu_5', type: 'in', amount: 100000, counterparty: '우리반 중앙은행', memo: '학기 초 기본 지원금', timestamp: '09:00' },
-                { id: 'tx_6', studentId: 'stu_6', type: 'in', amount: 100000, counterparty: '우리반 중앙은행', memo: '학기 초 기본 지원금', timestamp: '09:00' }
-            ]
-        };
+        function cloneInitialState() {
+            return {
+                teacherPin: '1234',
+                loggedInStudentId: null,
+                students: [
+                    { id: 'stu_1', name: '1번 학생', accountNo: '1001', pin: '1111', balance: 101000 }
+                ],
+                transactions: [
+                    { id: 'tx_1', studentId: 'stu_1', memo: '학급 초기 지원금 입금', amount: 101000, direction: 'in', time: '개장일' }
+                ],
+                stocks: DEFAULT_STOCKS.map((s) => ({ ...s })),
+                stockNews: '우리반 증권시장이 개장했습니다! 5개 대표 기업의 주가를 확인해 보세요.',
+                holdings: {}
+            };
+        }
 
-        let appState = JSON.parse(JSON.stringify(DEFAULT_DATA));
-        let currentStudentId = 'stu_1';
-        let authenticatedStudentId = null;
-        let isTeacherMode = false;
-        let currentFilter = 'all';
+        function loadAppState() {
+            const fallback = cloneInitialState();
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return fallback;
+                const parsed = JSON.parse(raw);
+                return {
+                    ...fallback,
+                    ...parsed,
+                    students: Array.isArray(parsed.students) && parsed.students.length ? parsed.students : fallback.students,
+                    transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+                    stocks: Array.isArray(parsed.stocks) && parsed.stocks.length ? parsed.stocks : DEFAULT_STOCKS.map((s) => ({ ...s })),
+                    holdings: parsed.holdings && typeof parsed.holdings === 'object' ? parsed.holdings : {}
+                };
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        let state = loadAppState();
+        let txFilter = 'all';
         let adminActionType = 'deposit';
-        let selectedProductType = 'deposit';
-        let selectedStockId = 'stk_1';
         let stockOrderSide = 'buy';
+        let selectedStockId = 'stk_3';
 
-        let isCloudReady = false;
-        let db = null;
-        let syncDocRef = null;
-        const STORAGE_KEY = 'smart_class_bank_state_v2';
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {}
+        }
 
-        function updateSyncBadge(connected, labelText) {
-            const el = document.getElementById('syncStatusText');
+        function showToast(message, isError = false) {
+            const el = document.getElementById('toastBanner');
             if (!el) return;
-            if (connected) {
-                el.className = 'text-[11px] text-emerald-600 font-semibold flex items-center gap-1';
-                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> ${labelText}`;
-            } else {
-                el.className = 'text-[11px] text-amber-600 font-semibold flex items-center gap-1';
-                el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> ${labelText}`;
-            }
-        }
-
-        function loadLocalFallback() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                if (saved) {
-                    const parsed = JSON.parse(saved);
-                    appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA)), parsed);
-                }
-            } catch (_e) {}
-        }
-
-        function saveLocalFallback() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-            } catch (_e) {}
-        }
-
-        function parseAndApplyRosterHash(hashStr, forceApply = false) {
-            try {
-                const idxHash = (hashStr || '').indexOf('#roster=');
-                if (idxHash === -1) return false;
-
-                const encoded = hashStr.slice(idxHash + '#roster='.length).trim();
-                const jsonStr = decodeURIComponent(escape(atob(encoded)));
-                const payload = JSON.parse(jsonStr);
-
-                if (!payload || !Array.isArray(payload.students) || payload.students.length === 0) {
-                    return false;
-                }
-
-                const appliedVer = localStorage.getItem(STORAGE_KEY + '_ver');
-                if (!forceApply && payload.ver && appliedVer === String(payload.ver) && localStorage.getItem(STORAGE_KEY)) {
-                    return false;
-                }
-
-                const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
-                fresh.teacherPin = payload.teacherPin || '1234';
-                fresh.students = payload.students.map((s, idx) => ({
-                    id: s.id || `stu_${idx + 1}`,
-                    name: s.name,
-                    accountNumber: s.accountNumber || `1004-52-${String(idx + 1).padStart(4, '0')}`,
-                    balance: Number(s.balance) || 0,
-                    ...(s.pin ? { pin: s.pin } : {})
-                }));
-
-                const timeStr = getCurrentTimeStr();
-                fresh.transactions = fresh.students
-                    .filter(s => s.balance > 0)
-                    .map((s, idx) => ({
-                        id: `tx_init_shared_${idx}`,
-                        studentId: s.id,
-                        studentName: s.name,
-                        type: 'in',
-                        amount: s.balance,
-                        counterparty: '우리반 중앙은행',
-                        memo: '학기 초 기본 지원금',
-                        timestamp: timeStr
-                    }));
-
-                appState = fresh;
-                currentStudentId = appState.students[0].id;
-                authenticatedStudentId = null;
-                saveLocalFallback();
-                if (payload.ver) {
-                    localStorage.setItem(STORAGE_KEY + '_ver', String(payload.ver));
-                }
-                return true;
-            } catch (_e) {
-                return false;
-            }
-        }
-
-        function applySharedRosterFromUrl() {
-            return parseAndApplyRosterHash(window.location.hash || '', false);
-        }
-
-        function openImportRosterModal() {
-            document.getElementById('importRosterInput').value = '';
-            document.getElementById('importRosterModal').classList.remove('hidden');
-        }
-
-        function applyManualRosterLink() {
-            const raw = document.getElementById('importRosterInput').value.trim();
-            if (parseAndApplyRosterHash(raw, true)) {
-                closeModal('importRosterModal');
-                renderAll();
-                showToast(`우리반 명단(${appState.students.length}명)이 성공적으로 적용되었습니다!`);
-            } else {
-                showToast('올바른 배포 링크가 아닙니다. 선생님께 받은 링크 전체를 붙여넣어 주세요.');
-            }
-        }
-
-        function copyClassShareLink() {
-            try {
-                const payload = {
-                    ver: Date.now(),
-                    teacherPin: appState.teacherPin || '1234',
-                    students: appState.students.map(s => ({
-                        id: s.id,
-                        name: s.name,
-                        accountNumber: s.accountNumber,
-                        balance: s.balance
-                    }))
-                };
-                const jsonStr = JSON.stringify(payload);
-                const encoded = btoa(unescape(encodeURIComponent(jsonStr)));
-                const baseUrl = window.location.href.split('#')[0];
-                const shareUrl = `${baseUrl}#roster=${encoded}`;
-
-                const tempInput = document.createElement('input');
-                tempInput.value = shareUrl;
-                document.body.appendChild(tempInput);
-                tempInput.select();
-                document.execCommand('copy');
-                document.body.removeChild(tempInput);
-
-                showToast(`우리반 명단(${appState.students.length}명)이 포함된 배포 링크가 복사되었습니다!`);
-            } catch (_e) {
-                showToast('배포 링크 생성 중 오류가 발생했습니다.');
-            }
-        }
-
-        // 교사가 현재 화면의 학급 데이터를 Firestore 클라우드에 강제 업로드
-        async function forcePushStateToCloud() {
-            saveLocalFallback();
-            if (!isCloudReady || !db || !syncDocRef) {
-                showToast('Firebase 규칙(allow read, write: if true;) 또는 익명 로그인을 확인해 주세요.');
-                return;
-            }
-            try {
-                await setDoc(syncDocRef, appState);
-                showToast('현재 학급 명단·비밀번호·잔액이 클라우드에 전송되었습니다!');
-            } catch (_err) {
-                showToast('클라우드 전송 실패: Firebase Firestore 규칙을 확인해 주세요.');
-            }
-        }
-
-        async function initCloudSync() {
-            const appliedFromUrl = applySharedRosterFromUrl();
-            if (!appliedFromUrl) {
-                loadLocalFallback();
-            }
-            try {
-                const embeddedFirebaseConfig = {
-                    apiKey: "AIzaSyBS08ED6e99QVP1B8VfWlKisFckj04ldrw",
-                    authDomain: "bank-app-9578a.firebaseapp.com",
-                    projectId: "bank-app-9578a",
-                    storageBucket: "bank-app-9578a.firebasestorage.app",
-                    messagingSenderId: "183862970853",
-                    appId: "1:183862970853:web:7c4d6b80796b70e27d870c",
-                    measurementId: "G-S49BGLJ2KG"
-                };
-
-                const firebaseConfig = (typeof __firebase_config !== 'undefined' && __firebase_config)
-                    ? JSON.parse(__firebase_config)
-                    : embeddedFirebaseConfig;
-
-                if (firebaseConfig && firebaseConfig.apiKey) {
-                    const app = initializeApp(firebaseConfig);
-                    const auth = getAuth(app);
-                    try {
-                        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                            await signInWithCustomToken(auth, __initial_auth_token);
-                        } else {
-                            await signInAnonymously(auth);
-                        }
-                    } catch (_authErr) {
-                        // Firebase 익명 로그인이 비활성화된 경우에도 Firestore 규칙이 열려 있으면 직접 연결 시도
-                    }
-
-                    db = getFirestore(app);
-                    const appId = typeof __app_id !== 'undefined' ? __app_id : 'smart-class-bank';
-                    syncDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'bankState', 'main');
-
-                    onSnapshot(syncDocRef, async (snap) => {
-                        if (snap.exists()) {
-                            const remote = snap.data();
-                            appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA)), remote);
-                        } else {
-                            await setDoc(syncDocRef, appState);
-                        }
-                        saveLocalFallback();
-                        if (authenticatedStudentId && !appState.students.some(s => s.id === authenticatedStudentId)) {
-                            authenticatedStudentId = null;
-                        }
-                        if (!appState.students.some(s => s.id === currentStudentId) && appState.students.length > 0) {
-                            currentStudentId = appState.students[0].id;
-                        }
-                        isCloudReady = true;
-                        updateSyncBadge(true, '실시간 기기 동기화 중');
-                        renderAll();
-                        if (!document.getElementById('stockModal').classList.contains('hidden')) {
-                            renderStockModalContent();
-                        }
-                    }, (_err) => {
-                        isCloudReady = false;
-                        updateSyncBadge(false, 'Firebase 규칙/로그인 확인 필요');
-                        renderAll();
-                    });
-                    return;
-                }
-            } catch (_err) {}
-
-            isCloudReady = false;
-            updateSyncBadge(false, '기기 내 자동 저장 중');
-            window.addEventListener('storage', (e) => {
-                if (e.key === STORAGE_KEY && e.newValue) {
-                    try {
-                        appState = Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA)), JSON.parse(e.newValue));
-                        renderAll();
-                    } catch (_err) {}
-                }
-            });
-            renderAll();
-        }
-
-        async function syncStateToCloud(mutatorFn) {
-            if (isCloudReady && db && syncDocRef) {
-                try {
-                    await runTransaction(db, async (transaction) => {
-                        const sfDoc = await transaction.get(syncDocRef);
-                        const current = sfDoc.exists()
-                            ? Object.assign(JSON.parse(JSON.stringify(DEFAULT_DATA)), sfDoc.data())
-                            : JSON.parse(JSON.stringify(appState));
-                        mutatorFn(current);
-                        transaction.set(syncDocRef, current);
-                        appState = current;
-                    });
-                    saveLocalFallback();
-                    renderAll();
-                    return;
-                } catch (_err) {}
-            }
-            mutatorFn(appState);
-            saveLocalFallback();
-            renderAll();
-        }
-
-        function formatMoney(num) {
-            return Number(num || 0).toLocaleString('ko-KR');
-        }
-
-        function getCurrentTimeStr() {
-            const now = new Date();
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            return `${hh}:${mm}`;
-        }
-
-        function getCurrentDateTimeStr() {
-            const now = new Date();
-            const month = String(now.getMonth() + 1).padStart(2, '0');
-            const day = String(now.getDate()).padStart(2, '0');
-            const hh = String(now.getHours()).padStart(2, '0');
-            const mm = String(now.getMinutes()).padStart(2, '0');
-            return `${month}/${day} ${hh}:${mm}`;
-        }
-
-        function getTodayIsoDateStr() {
-            const now = new Date();
-            const yyyy = now.getFullYear();
-            const mm = String(now.getMonth() + 1).padStart(2, '0');
-            const dd = String(now.getDate()).padStart(2, '0');
-            return `${yyyy}-${mm}-${dd}`;
-        }
-
-        function isSavingsMatured(item) {
-            if (!item) return false;
-            if (item.status === 'matured') return true;
-            if (item.maturityDate) {
-                return getTodayIsoDateStr() >= item.maturityDate;
-            }
-            return false;
-        }
-
-        function showToast(msg) {
-            const box = document.getElementById('toastBox');
-            const msgEl = document.getElementById('toastMessage');
-            if (!box || !msgEl) return;
-            msgEl.textContent = msg;
-            box.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                box.classList.add('hidden');
-            }, 2800);
-        }
-
-        function renderAll() {
-            renderStudentSelector();
-            if (isTeacherMode) {
-                renderTeacherDashboard();
-            } else if (!authenticatedStudentId) {
-                showStudentLoginScreen();
-            } else {
-                showAuthenticatedStudentScreen();
-                renderStudentDashboard();
-            }
-            lucide.createIcons();
-        }
-
-        function renderStudentSelector() {
-            const loginSelect = document.getElementById('loginStudentSelect');
-            if (!loginSelect) return;
-            const prevVal = loginSelect.value || currentStudentId;
-            loginSelect.innerHTML = appState.students.map(s => 
-                `<option value="${s.id}" ${s.id === prevVal ? 'selected' : ''}>${s.name} (${s.accountNumber.slice(-4)})</option>`
-            ).join('');
-            onLoginStudentSelectChange();
-        }
-
-        function onLoginStudentSelectChange() {
-            const loginSelect = document.getElementById('loginStudentSelect');
-            if (!loginSelect) return;
-            const selectedId = loginSelect.value;
-            const stu = appState.students.find(s => s.id === selectedId);
-            const banner = document.getElementById('loginPinStatusBanner');
-            const label = document.getElementById('loginPinLabel');
-            const btn = document.getElementById('studentLoginSubmitBtn');
-
-            if (stu && !stu.pin) {
-                banner.className = 'text-[11px] bg-amber-50 text-amber-800 border border-amber-200/80 p-2.5 rounded-xl font-medium leading-relaxed';
-                banner.innerHTML = `✨ <strong>첫 접속 환영합니다!</strong> 앞으로 나만 쓸 <strong>비밀번호(숫자 4자리)</strong>를 새로 정해 입력해 주세요.`;
-                label.textContent = '새 개인 비밀번호 설정 (숫자 4자리)';
-                btn.textContent = '비밀번호 등록하고 통장 열기';
-            } else {
-                banner.className = 'text-[11px] bg-blue-50 text-blue-700 p-2.5 rounded-xl font-medium';
-                banner.textContent = '본인이 설정한 개인 비밀번호를 입력해 통장을 열어주세요.';
-                label.textContent = '비밀번호 (숫자 4자리)';
-                btn.textContent = '내 통장 열기';
-            }
-        }
-
-        function showStudentLoginScreen() {
-            document.getElementById('studentLoginView').classList.remove('hidden');
-            document.getElementById('studentView').classList.add('hidden');
-            document.getElementById('studentSelectorBar').classList.add('hidden');
-            onLoginStudentSelectChange();
-        }
-
-        function showAuthenticatedStudentScreen() {
-            document.getElementById('studentLoginView').classList.add('hidden');
-            document.getElementById('studentView').classList.remove('hidden');
-            document.getElementById('studentSelectorBar').classList.remove('hidden');
-            const stu = getCurrentStudent();
-            if (stu) {
-                document.getElementById('loggedInStudentBadge').textContent = stu.name;
-            }
-        }
-
-        async function handleStudentLogin() {
-            const selectedId = document.getElementById('loginStudentSelect').value;
-            const inputPin = document.getElementById('studentLoginPinInput').value.trim();
-            const student = appState.students.find(s => s.id === selectedId);
-
-            if (!student) {
-                showToast('학생을 선택해 주세요.');
-                return;
-            }
-
-            if (inputPin.length < 4) {
-                showToast('비밀번호는 4자리 이상 입력해 주세요.');
-                return;
-            }
-
-            if (!student.pin) {
-                await syncStateToCloud((state) => {
-                    const target = state.students.find(s => s.id === selectedId);
-                    if (target && !target.pin) {
-                        target.pin = inputPin;
-                    }
-                });
-                currentStudentId = selectedId;
-                authenticatedStudentId = selectedId;
-                document.getElementById('studentLoginPinInput').value = '';
-                showToast(`${student.name}님의 개인 비밀번호가 설정되었습니다!`);
-                renderAll();
-                return;
-            }
-
-            if (student.pin === inputPin) {
-                currentStudentId = selectedId;
-                authenticatedStudentId = selectedId;
-                document.getElementById('studentLoginPinInput').value = '';
-                showToast(`${student.name}님 환영합니다!`);
-                renderAll();
-            } else {
-                showToast('비밀번호가 일치하지 않습니다. 다시 확인해 주세요!');
-                document.getElementById('studentLoginPinInput').value = '';
-                document.getElementById('studentLoginPinInput').focus();
-            }
-        }
-
-        function logoutStudent() {
-            authenticatedStudentId = null;
-            document.getElementById('studentLoginPinInput').value = '';
-            showToast('로그아웃되었습니다. 다음 친구가 로그인할 수 있습니다.');
-            renderAll();
+            el.textContent = message;
+            el.className = `fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full text-xs font-bold text-white shadow-lg ${
+                isError ? 'bg-rose-600' : 'bg-slate-900'
+            }`;
+            el.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
         }
 
         function getCurrentStudent() {
-            const targetId = authenticatedStudentId || currentStudentId;
-            return appState.students.find(s => s.id === targetId) || appState.students[0];
+            return state.students.find((s) => s.id === state.loggedInStudentId) || state.students[0];
         }
 
-        function renderStudentDashboard() {
-            const student = getCurrentStudent();
-            document.getElementById('displayStudentName').textContent = student.name;
-            document.getElementById('displayAccountNum').textContent = student.accountNumber;
-            document.getElementById('displayBalance').textContent = formatMoney(student.balance);
+        function renderLoginSelect() {
+            const sel = document.getElementById('loginStudentSelect');
+            if (!sel) return;
+            sel.innerHTML = state.students
+                .map((s) => `<option value="${s.id}">${s.name} (${s.accountNo})</option>`)
+                .join('');
+        }
 
-            const expectedDemandInterest = Math.round((student.balance * 0.01) / 10) * 10;
-            const demandInterestEl = document.getElementById('displayDemandInterest');
-            if (demandInterestEl) {
-                demandInterestEl.textContent = `+${formatMoney(expectedDemandInterest)}원`;
-            }
+        function onLoginStudentSelectChange() {
+            const inp = document.getElementById('studentLoginPinInput');
+            if (inp) inp.value = '';
+        }
 
-            renderStudentStocks(student.id);
-            renderStudentSavings(student.id);
+        function handleStudentLogin() {
+            const sel = document.getElementById('loginStudentSelect');
+            const pin = (document.getElementById('studentLoginPinInput')?.value || '').trim();
+            const stu = state.students.find((s) => s.id === sel?.value) || state.students[0];
+            if (!stu) return;
 
-            const myTxs = appState.transactions.filter(t => t.studentId === student.id);
-            let totalIn = 0;
-            let totalOut = 0;
-            myTxs.forEach(t => {
-                if (t.type === 'in') totalIn += t.amount;
-                else totalOut += t.amount;
-            });
-
-            document.getElementById('totalIncomeDisplay').textContent = `+${formatMoney(totalIn)}원`;
-            document.getElementById('totalExpenseDisplay').textContent = `-${formatMoney(totalOut)}원`;
-
-            const filteredTxs = myTxs.filter(t => {
-                if (currentFilter === 'all') return true;
-                return t.type === currentFilter;
-            }).slice().reverse();
-
-            const listContainer = document.getElementById('transactionList');
-            if (filteredTxs.length === 0) {
-                listContainer.innerHTML = `<div class="py-10 text-center text-slate-400 text-xs">표시할 거래 내역이 없습니다.</div>`;
+            if (stu.pin && pin && pin !== String(stu.pin)) {
+                showToast('비밀번호를 확인해 주세요.', true);
                 return;
             }
 
-            listContainer.innerHTML = filteredTxs.map(tx => {
-                const isIn = tx.type === 'in';
-                return `
-                    <div class="py-3 flex items-center justify-between">
-                        <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-xl ${isIn ? 'bg-blue-50 text-blue-600' : 'bg-slate-100 text-slate-600'} flex items-center justify-center font-bold text-xs shrink-0">
-                                ${isIn ? '입금' : '출금'}
-                            </div>
-                            <div>
-                                <p class="text-sm font-bold text-slate-800">${tx.counterparty}</p>
-                                <p class="text-[11px] text-slate-400">${tx.memo || '일반 거래'} · ${tx.timestamp}</p>
-                            </div>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-sm font-extrabold ${isIn ? 'text-blue-600' : 'text-slate-800'}">
-                                ${isIn ? '+' : '-'}${formatMoney(tx.amount)}원
-                            </p>
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            state.loggedInStudentId = stu.id;
+            saveAppState();
+            renderAll();
         }
 
-        function renderStudentSavings(studentId) {
-            const mySavings = (appState.savings || []).filter(s => s.studentId === studentId);
-            const section = document.getElementById('activeSavingsSection');
-            const listEl = document.getElementById('mySavingsList');
-
-            if (mySavings.length === 0) {
-                section.classList.add('hidden');
-                return;
-            }
-
-            section.classList.remove('hidden');
-            listEl.innerHTML = mySavings.map(item => {
-                const expectedInterest = Math.round(item.principal * item.rate);
-                const totalReturn = item.principal + expectedInterest;
-                const isMatured = isSavingsMatured(item);
-                const isInstallment = item.productType === 'installment';
-                const joinedLabel = item.joinedAt || item.createdAt || '오늘';
-                const maturityLabel = item.maturityDate ? `만기일 ${item.maturityDate}` : '만기일 미지정';
-
-                return `
-                    <div class="bg-white p-3 rounded-xl border ${isMatured ? 'border-emerald-400 ring-2 ring-emerald-100' : 'border-amber-200/70'} space-y-2">
-                        <div class="flex items-center justify-between gap-2">
-                            <div>
-                                <span class="text-[10px] font-bold px-1.5 py-0.5 rounded ${isInstallment ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-100 text-blue-700'}">
-                                    ${item.productName} (${Number((item.rate * 100).toFixed(2))}%)
-                                </span>
-                                <p class="text-[10px] text-slate-400 mt-1">가입: ${joinedLabel} · ${maturityLabel}</p>
-                                <p class="text-xs text-slate-500 mt-0.5">원금 <strong class="text-slate-800">${formatMoney(item.principal)}원</strong> → 예상 <strong class="text-blue-600">${formatMoney(totalReturn)}원</strong></p>
-                            </div>
-                            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full shrink-0 ${isMatured ? 'bg-emerald-500 text-white animate-bounce' : 'bg-amber-100 text-amber-700'}">
-                                ${isMatured ? '🎉 만기 도래!' : '저축 중'}
-                            </span>
-                        </div>
-                        <div class="flex gap-1.5 pt-1">
-                            ${isInstallment && !isMatured ? `
-                                <button onclick="topUpInstallment('${item.id}')" class="flex-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-bold py-1.5 rounded-lg text-[11px] transition">
-                                    +5,000원 추가 납입
-                                </button>
-                            ` : ''}
-                            ${isMatured ? `
-                                <button onclick="claimSavings('${item.id}', true)" class="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-1.5 rounded-lg text-[11px] shadow-xs transition">
-                                    만기 해지 및 이자 받기 (+${formatMoney(totalReturn)}원)
-                                </button>
-                            ` : `
-                                <button onclick="claimSavings('${item.id}', false)" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-600 font-semibold py-1.5 rounded-lg text-[11px] transition">
-                                    중도 해지 (원금만 반환)
-                                </button>
-                            `}
-                        </div>
-                    </div>
-                `;
-            }).join('');
+        function logoutStudent() {
+            state.loggedInStudentId = null;
+            saveAppState();
+            renderAll();
         }
 
-        function renderStudentStocks(studentId) {
-            const myHoldings = (appState.holdings || []).filter(h => h.studentId === studentId && h.quantity > 0);
-            const section = document.getElementById('activeStocksSection');
-            const listEl = document.getElementById('myStocksList');
-
-            if (myHoldings.length === 0) {
-                section.classList.add('hidden');
-                return;
-            }
-
-            section.classList.remove('hidden');
-            listEl.innerHTML = myHoldings.map(h => {
-                const stock = (appState.stocks || DEFAULT_STOCKS).find(s => s.id === h.stockId);
-                if (!stock) return '';
-                const evalAmount = stock.price * h.quantity;
-                const investAmount = h.avgPrice * h.quantity;
-                const profit = evalAmount - investAmount;
-                const profitRate = investAmount > 0 ? ((profit / investAmount) * 100).toFixed(1) : '0.0';
-                const isPlus = profit > 0;
-                const isMinus = profit < 0;
-
-                return `
-                    <div onclick="openStockModal('${stock.id}')" class="cursor-pointer bg-white p-2.5 rounded-xl border border-emerald-200/70 flex items-center justify-between hover:bg-emerald-50/40 transition">
-                        <div>
-                            <p class="text-xs font-extrabold text-slate-800">${stock.name} <span class="text-slate-400 font-semibold">· ${h.quantity}주</span></p>
-                            <p class="text-[11px] text-slate-500">평단 ${formatMoney(h.avgPrice)}원 → 현재 ${formatMoney(stock.price)}원</p>
-                        </div>
-                        <div class="text-right">
-                            <p class="text-xs font-extrabold text-slate-900">${formatMoney(evalAmount)}원</p>
-                            <p class="text-[11px] font-bold ${isPlus ? 'text-rose-600' : isMinus ? 'text-blue-600' : 'text-slate-400'}">
-                                ${isPlus ? '▲' : isMinus ? '▼' : '-'} ${isPlus ? '+' : ''}${formatMoney(profit)}원 (${isPlus ? '+' : ''}${profitRate}%)
-                            </p>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        function openStockModal(preselectStockId) {
-            if (preselectStockId) selectedStockId = preselectStockId;
-            stockOrderSide = 'buy';
-            document.getElementById('stockQtyInput').value = 1;
-            renderStockModalContent();
-            document.getElementById('stockModal').classList.remove('hidden');
-        }
-
-        function renderStockModalContent() {
-            const student = getCurrentStudent();
-            const stocks = appState.stocks || DEFAULT_STOCKS;
-            document.getElementById('stockAvailableBalance').textContent = `${formatMoney(student.balance)}원`;
-            document.getElementById('latestStockNewsBanner').textContent = appState.latestStockNews || '우리반 증권시장이 개장했습니다!';
-
-            const listEl = document.getElementById('stockMarketList');
-            listEl.innerHTML = stocks.map(stk => {
-                const isSelected = stk.id === selectedStockId;
-                const rate = stk.lastChangeRate || 0;
-                const isUp = rate > 0;
-                const isDown = rate < 0;
-                const holding = (appState.holdings || []).find(h => h.studentId === student.id && h.stockId === stk.id);
-                const ownedQty = holding ? holding.quantity : 0;
-
-                return `
-                    <div onclick="selectStockForOrder('${stk.id}')" class="cursor-pointer p-3 rounded-2xl border ${isSelected ? 'border-emerald-600 bg-emerald-50/50 ring-1 ring-emerald-500' : 'border-slate-200 bg-white hover:bg-slate-50'} flex items-center justify-between transition">
-                        <div>
-                            <div class="flex items-center gap-1.5">
-                                <span class="font-extrabold text-sm text-slate-800">${stk.name}</span>
-                                ${ownedQty > 0 ? `<span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-700 text-[10px] font-bold">${ownedQty}주 보유</span>` : ''}
-                            </div>
-                            <p class="text-[11px] text-slate-400 mt-0.5">${stk.sector}</p>
-                        </div>
-                        <div class="text-right">
-                            <p class="font-black text-sm text-slate-900">${formatMoney(stk.price)}원</p>
-                            <span class="inline-block text-[11px] font-bold px-1.5 py-0.5 rounded ${isUp ? 'bg-rose-50 text-rose-600' : isDown ? 'bg-blue-50 text-blue-600' : 'bg-slate-100 text-slate-500'}">
-                                ${isUp ? `▲ +${rate}%` : isDown ? `▼ ${rate}%` : '0.0%'}
-                            </span>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            updateStockOrderSummary();
-        }
-
-        function selectStockForOrder(stockId) {
-            selectedStockId = stockId;
-            document.getElementById('stockQtyInput').value = 1;
-            renderStockModalContent();
-        }
-
-        function setStockOrderSide(side) {
-            stockOrderSide = side;
-            const buyTab = document.getElementById('orderTabBuy');
-            const sellTab = document.getElementById('orderTabSell');
-            const submitBtn = document.getElementById('submitStockOrderBtn');
-
-            if (side === 'buy') {
-                buyTab.className = 'py-2 rounded-xl font-bold text-xs bg-rose-600 text-white shadow-xs';
-                sellTab.className = 'py-2 rounded-xl font-bold text-xs bg-white border border-slate-200 text-slate-600';
-                submitBtn.className = 'w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition active:scale-98';
-                submitBtn.textContent = '매수 주문 실행하기';
-            } else {
-                sellTab.className = 'py-2 rounded-xl font-bold text-xs bg-blue-600 text-white shadow-xs';
-                buyTab.className = 'py-2 rounded-xl font-bold text-xs bg-white border border-slate-200 text-slate-600';
-                submitBtn.className = 'w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl text-sm shadow-sm transition active:scale-98';
-                submitBtn.textContent = '매도 주문 실행하기';
-            }
-            updateStockOrderSummary();
-        }
-
-        function adjustStockQty(delta) {
-            const input = document.getElementById('stockQtyInput');
-            input.value = Math.max(1, (Number(input.value) || 1) + delta);
-            updateStockOrderSummary();
-        }
-
-        function setMaxStockQty() {
-            const student = getCurrentStudent();
-            const stock = (appState.stocks || DEFAULT_STOCKS).find(s => s.id === selectedStockId);
-            if (!stock) return;
-
-            if (stockOrderSide === 'buy') {
-                document.getElementById('stockQtyInput').value = Math.max(1, Math.floor(student.balance / stock.price));
-            } else {
-                const holding = (appState.holdings || []).find(h => h.studentId === student.id && h.stockId === stock.id);
-                document.getElementById('stockQtyInput').value = holding ? Math.max(1, holding.quantity) : 1;
-            }
-            updateStockOrderSummary();
-        }
-
-        function updateStockOrderSummary() {
-            const student = getCurrentStudent();
-            const stock = (appState.stocks || DEFAULT_STOCKS).find(s => s.id === selectedStockId);
-            if (!stock) return;
-
-            const holding = (appState.holdings || []).find(h => h.studentId === student.id && h.stockId === stock.id);
-            const ownedQty = holding ? holding.quantity : 0;
-            const qty = Math.max(1, Number(document.getElementById('stockQtyInput').value) || 1);
-            const totalCost = stock.price * qty;
-
-            document.getElementById('orderStockSector').textContent = stock.sector;
-            document.getElementById('orderStockName').textContent = stock.name;
-            document.getElementById('orderStockPrice').textContent = `${formatMoney(stock.price)}원 / 1주`;
-            document.getElementById('orderStockOwned').textContent = `보유: ${ownedQty}주`;
-            document.getElementById('orderTotalCostText').textContent = `총 ${formatMoney(totalCost)}원`;
-        }
-
-        async function executeStockOrder() {
-            const student = getCurrentStudent();
-            const stock = (appState.stocks || DEFAULT_STOCKS).find(s => s.id === selectedStockId);
-            const qty = Math.floor(Number(document.getElementById('stockQtyInput').value));
-
-            if (!stock || !qty || qty <= 0) {
-                showToast('올바른 주문 수량을 입력해 주세요.');
-                return;
-            }
-
-            const totalAmount = stock.price * qty;
-            if (stockOrderSide === 'buy') {
-                if (student.balance < totalAmount) {
-                    showToast('통장 잔액이 부족하여 매수할 수 없습니다!');
-                    return;
-                }
-            } else {
-                const holding = (appState.holdings || []).find(h => h.studentId === student.id && h.stockId === stock.id);
-                if (!holding || holding.quantity < qty) {
-                    showToast('보유한 주식 수량이 부족합니다!');
-                    return;
-                }
-            }
-
-            const timeStr = getCurrentTimeStr();
-            const nowId = Date.now();
-
-            await syncStateToCloud((state) => {
-                const cloudStu = state.students.find(s => s.id === student.id);
-                const cloudStock = (state.stocks || []).find(s => s.id === stock.id);
-                if (!cloudStu || !cloudStock) return;
-                if (!state.holdings) state.holdings = [];
-
-                const actualTotal = cloudStock.price * qty;
-                let holdingIdx = state.holdings.findIndex(h => h.studentId === cloudStu.id && h.stockId === cloudStock.id);
-
-                if (stockOrderSide === 'buy') {
-                    if (cloudStu.balance < actualTotal) return;
-                    cloudStu.balance -= actualTotal;
-
-                    if (holdingIdx === -1) {
-                        state.holdings.push({
-                            studentId: cloudStu.id,
-                            stockId: cloudStock.id,
-                            quantity: qty,
-                            avgPrice: cloudStock.price
-                        });
-                    } else {
-                        const prev = state.holdings[holdingIdx];
-                        const newTotalQty = prev.quantity + qty;
-                        prev.avgPrice = Math.round(((prev.avgPrice * prev.quantity) + actualTotal) / newTotalQty);
-                        prev.quantity = newTotalQty;
-                    }
-
-                    state.transactions.push({
-                        id: `tx_stk_${nowId}`,
-                        studentId: cloudStu.id,
-                        studentName: cloudStu.name,
-                        type: 'out',
-                        amount: actualTotal,
-                        counterparty: `${cloudStock.name} (${qty}주 매수)`,
-                        memo: `모의 주식 투자 (1주당 ${formatMoney(cloudStock.price)}원)`,
-                        timestamp: timeStr
-                    });
-                } else {
-                    if (holdingIdx === -1 || state.holdings[holdingIdx].quantity < qty) return;
-                    cloudStu.balance += actualTotal;
-
-                    const prev = state.holdings[holdingIdx];
-                    prev.quantity -= qty;
-                    if (prev.quantity <= 0) state.holdings.splice(holdingIdx, 1);
-
-                    state.transactions.push({
-                        id: `tx_stk_${nowId}`,
-                        studentId: cloudStu.id,
-                        studentName: cloudStu.name,
-                        type: 'in',
-                        amount: actualTotal,
-                        counterparty: `${cloudStock.name} (${qty}주 매도)`,
-                        memo: `주식 판매 대금 (1주당 ${formatMoney(cloudStock.price)}원)`,
-                        timestamp: timeStr
-                    });
-                }
-            });
-
-            showToast(`${stock.name} ${qty}주 ${stockOrderSide === 'buy' ? '매수' : '매도'}가 완료되었습니다!`);
-            renderStockModalContent();
-        }
-
-        function fillStockNewsPreset(stockId, rate, headline) {
-            document.getElementById('adminStockTarget').value = stockId;
-            document.getElementById('adminStockChangeRate').value = String(rate);
-            document.getElementById('adminStockNewsInput').value = headline;
-        }
-
-        async function executeStockMarketUpdate() {
-            const targetId = document.getElementById('adminStockTarget').value;
-            const rate = Number(document.getElementById('adminStockChangeRate').value);
-            const newsText = document.getElementById('adminStockNewsInput').value.trim();
-
-            const stocks = appState.stocks || DEFAULT_STOCKS;
-            const targetStock = stocks.find(s => s.id === targetId);
-            if (!targetStock) return;
-
-            const finalNews = newsText || `[시장 속보] ${targetStock.name} 주가가 ${rate > 0 ? '+' : ''}${rate}% 변동했습니다.`;
-
-            await syncStateToCloud((state) => {
-                if (!state.stocks || state.stocks.length === 0) {
-                    state.stocks = JSON.parse(JSON.stringify(DEFAULT_STOCKS));
-                }
-                const stk = state.stocks.find(s => s.id === targetId);
-                if (!stk) return;
-
-                stk.prevPrice = stk.price;
-                const rawNewPrice = Math.round((stk.price * (1 + rate / 100)) / 100) * 100;
-                stk.price = Math.max(500, rawNewPrice);
-                stk.lastChangeRate = rate;
-                state.latestStockNews = finalNews;
-            });
-
-            document.getElementById('adminStockNewsInput').value = '';
-            showToast(`${targetStock.name} 주가(${rate > 0 ? '+' : ''}${rate}%) 및 뉴스가 반영되었습니다!`);
-        }
-
-        async function syncRealKoreanStockMarket() {
-            const btn = document.getElementById('fetchRealKospiBtn');
-            const originalHtml = btn.innerHTML;
-            btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i> 증시 데이터 연동 중...`;
-            lucide.createIcons();
-
-            const stocks = appState.stocks || DEFAULT_STOCKS;
-            const tickerMap = {
-                'stk_1': '005930.KS',
-                'stk_2': '005380.KS',
-                'stk_3': '035420.KS',
-                'stk_4': '003230.KS',
-                'stk_5': '068270.KS'
-            };
-
-            const rateById = {};
-            let isLiveApiSuccess = false;
-
+        function copyAccountNumber() {
+            const stu = getCurrentStudent();
+            if (!stu) return;
+            const ta = document.createElement('textarea');
+            ta.value = String(stu.accountNo || '');
+            document.body.appendChild(ta);
+            ta.select();
             try {
-                const results = await Promise.all(stocks.map(async (stk) => {
-                    const ticker = stk.realTicker || tickerMap[stk.id];
-                    const targetUrl = `https://query1.finance.yahoo.com/v8/finance/chart/${ticker}?interval=1d&range=2d`;
-                    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`;
-
-                    const controller = new AbortController();
-                    const timeoutId = setTimeout(() => controller.abort(), 3500);
-
-                    const res = await fetch(proxyUrl, { signal: controller.signal });
-                    clearTimeout(timeoutId);
-
-                    if (!res.ok) throw new Error('시세 응답 지연');
-                    const data = await res.json();
-                    const meta = data?.chart?.result?.[0]?.meta;
-                    const currentPrice = meta?.regularMarketPrice;
-                    const prevClose = meta?.chartPreviousClose || meta?.previousClose;
-
-                    if (!currentPrice || !prevClose) throw new Error('시세 파싱 실패');
-                    const changePct = Number((((currentPrice - prevClose) / prevClose) * 100).toFixed(2));
-                    return { id: stk.id, rate: changePct };
-                }));
-
-                results.forEach(r => { rateById[r.id] = r.rate; });
-                isLiveApiSuccess = true;
-            } catch (_err) {
-                const kospiTrend = Number(((Math.random() * 3.6) - 1.5).toFixed(2));
-                const sectorBeta = {
-                    'stk_1': 1.25,
-                    'stk_2': 0.95,
-                    'stk_3': 1.15,
-                    'stk_4': 0.65,
-                    'stk_5': 1.40
-                };
-                stocks.forEach(stk => {
-                    const noise = (Math.random() * 1.4) - 0.7;
-                    rateById[stk.id] = Number(((kospiTrend * (sectorBeta[stk.id] || 1)) + noise).toFixed(2));
-                });
-            }
-
-            try {
-                const nowStr = getCurrentTimeStr();
-                const summaryParts = [];
-
-                await syncStateToCloud((state) => {
-                    if (!state.stocks || state.stocks.length === 0) {
-                        state.stocks = JSON.parse(JSON.stringify(DEFAULT_STOCKS));
-                    }
-                    state.stocks.forEach(stk => {
-                        const rate = rateById[stk.id] ?? 0;
-                        stk.prevPrice = stk.price;
-                        const rawNew = Math.round((stk.price * (1 + rate / 100)) / 10) * 10;
-                        stk.price = Math.max(500, rawNew);
-                        stk.lastChangeRate = rate;
-                        summaryParts.push(`${stk.name} ${rate > 0 ? '+' : ''}${rate}%`);
-                    });
-                    const tag = isLiveApiSuccess ? '실시간 한국증시 연동' : '한국증시 시황 반영';
-                    state.latestStockNews = `[${tag} ${nowStr}] ${summaryParts.join(' · ')}`;
-                });
-
-                showToast(isLiveApiSuccess
-                    ? '실제 한국 증시 등락률이 우리반 종목에 반영되었습니다!'
-                    : '오늘의 증시 시황 등락률이 5개 종목에 반영되었습니다!');
-            } finally {
-                btn.disabled = false;
-                btn.innerHTML = originalHtml;
-                lucide.createIcons();
-            }
+                document.execCommand('copy');
+                showToast(`계좌번호(${stu.accountNo})가 복사되었습니다.`);
+            } catch (e) {}
+            document.body.removeChild(ta);
         }
 
-        async function applyManualKospiRate() {
-            const rawVal = document.getElementById('manualKospiRateInput').value;
-            const baseRate = Number(rawVal);
-            if (rawVal === '' || isNaN(baseRate)) {
-                showToast('오늘의 코스피 등락률(%)을 입력해 주세요. (예: 1.5 또는 -0.8)');
-                return;
-            }
-
-            const sectorWeights = {
-                'stk_1': 1.2,
-                'stk_2': 1.0,
-                'stk_3': 1.1,
-                'stk_4': 0.7,
-                'stk_5': 1.3
-            };
-
-            const nowStr = getCurrentTimeStr();
-            await syncStateToCloud((state) => {
-                if (!state.stocks || state.stocks.length === 0) {
-                    state.stocks = JSON.parse(JSON.stringify(DEFAULT_STOCKS));
-                }
-                state.stocks.forEach(stk => {
-                    const weight = sectorWeights[stk.id] || 1.0;
-                    const appliedRate = Number((baseRate * weight).toFixed(2));
-                    stk.prevPrice = stk.price;
-                    const rawNew = Math.round((stk.price * (1 + appliedRate / 100)) / 10) * 10;
-                    stk.price = Math.max(500, rawNew);
-                    stk.lastChangeRate = appliedRate;
-                });
-                state.latestStockNews = `[오늘의 코스피 시황 ${nowStr}] 코스피 ${baseRate > 0 ? '+' : ''}${baseRate}% 변동이 우리반 5개 종목 주가에 반영되었습니다!`;
-            });
-
-            document.getElementById('manualKospiRateInput').value = '';
-            showToast(`코스피 ${baseRate > 0 ? '+' : ''}${baseRate}% 기준 주가가 일괄 반영되었습니다!`);
+        // 입금 내역은 항상 '+'와 초록색('text-emerald-600')으로 표시 및 최근 거래내역 반영
+        function isDepositTransaction(tx) {
+            const rawDir = String(tx?.direction ?? tx?.type ?? '').toLowerCase();
+            if (['in', 'deposit', 'plus', '입금'].includes(rawDir)) return true;
+            if (['out', 'withdraw', 'minus', '출금'].includes(rawDir)) return false;
+            return Number(tx?.amount || 0) >= 0;
         }
 
-        function openSavingsModal() {
-            const student = getCurrentStudent();
-            document.getElementById('savingsAvailableBalance').textContent = `${formatMoney(student.balance)}원`;
-            document.getElementById('savingsAmountInput').value = '';
-            selectSavingsProduct('deposit');
-            document.getElementById('savingsModal').classList.remove('hidden');
-        }
+        function recordTransaction(studentId, memo, amount, direction) {
+            const stu = state.students.find((s) => s.id === studentId);
+            if (!stu) return;
+            const won = Math.abs(Math.round(Number(amount || 0)));
+            if (won <= 0) return;
 
-        function selectSavingsProduct(type) {
-            selectedProductType = type;
-            const depCard = document.getElementById('prodCard-deposit');
-            const insCard = document.getElementById('prodCard-installment');
-
-            if (type === 'deposit') {
-                depCard.className = 'cursor-pointer p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50/70 transition';
-                insCard.className = 'cursor-pointer p-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 transition';
+            const isDeposit = direction === 'in' || direction === 'deposit';
+            if (isDeposit) {
+                stu.balance = Number(stu.balance || 0) + won;
             } else {
-                insCard.className = 'cursor-pointer p-3.5 rounded-2xl border-2 border-emerald-600 bg-emerald-50/70 transition';
-                depCard.className = 'cursor-pointer p-3.5 rounded-2xl border border-slate-200 bg-white hover:bg-slate-50 transition';
-            }
-            updateInterestPreview();
-        }
-
-        function setSavingsQuickAmount(addVal) {
-            const input = document.getElementById('savingsAmountInput');
-            input.value = (Number(input.value) || 0) + addVal;
-            updateInterestPreview();
-        }
-
-        function updateInterestPreview() {
-            const amount = Number(document.getElementById('savingsAmountInput').value) || 0;
-            const rate = selectedProductType === 'deposit' ? 0.028 : 0.03;
-            const interest = Math.round(amount * rate);
-            const total = amount + interest;
-
-            document.getElementById('previewRateText').textContent = `${Number((rate * 100).toFixed(2))}%`;
-            document.getElementById('previewInterestText').textContent = `+${formatMoney(interest)}원`;
-            document.getElementById('previewTotalText').textContent = `${formatMoney(total)}원`;
-        }
-
-        async function subscribeSavingsProduct() {
-            const student = getCurrentStudent();
-            const amount = Number(document.getElementById('savingsAmountInput').value);
-
-            if (!amount || amount < 1000) {
-                showToast('최소 1,000원 이상부터 가입할 수 있습니다.');
-                return;
-            }
-            if (amount > student.balance) {
-                showToast('입출금통장 잔액이 부족합니다!');
-                return;
+                stu.balance = Number(stu.balance || 0) - won;
             }
 
-            const isDeposit = selectedProductType === 'deposit';
-            const productName = isDeposit ? '튼튼 정기예금' : '꿈나무 정기적금';
-            const rate = isDeposit ? 0.028 : 0.03;
-            const timeStr = getCurrentTimeStr();
-            const joinedAtStr = getCurrentDateTimeStr();
-            const nowId = Date.now();
-
-            closeModal('savingsModal');
-
-            await syncStateToCloud((state) => {
-                const cloudStu = state.students.find(s => s.id === student.id);
-                if (!cloudStu || cloudStu.balance < amount) return;
-
-                cloudStu.balance -= amount;
-                if (!state.savings) state.savings = [];
-
-                state.savings.push({
-                    id: `sav_${nowId}`,
-                    studentId: cloudStu.id,
-                    studentName: cloudStu.name,
-                    productType: selectedProductType,
-                    productName: productName,
-                    principal: amount,
-                    rate: rate,
-                    status: 'active',
-                    joinedAt: joinedAtStr,
-                    maturityDate: '',
-                    createdAt: timeStr
-                });
-
-                state.transactions.push({
-                    id: `tx_sav_${nowId}`,
-                    studentId: cloudStu.id,
-                    studentName: cloudStu.name,
-                    type: 'out',
-                    amount: amount,
-                    counterparty: productName,
-                    memo: '금융상품 신규 가입',
-                    timestamp: timeStr
-                });
+            const nowText = new Date().toLocaleString('ko-KR', {
+                month: 'short',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
             });
 
-            showToast(`${productName}에 ${formatMoney(amount)}원 가입이 완료되었습니다!`);
-        }
-
-        async function topUpInstallment(savingsId) {
-            const student = getCurrentStudent();
-            const addAmount = 5000;
-
-            if (student.balance < addAmount) {
-                showToast('추가 납입할 잔액(5,000원)이 부족합니다.');
-                return;
-            }
-
-            const timeStr = getCurrentTimeStr();
-            await syncStateToCloud((state) => {
-                const cloudStu = state.students.find(s => s.id === student.id);
-                const savItem = (state.savings || []).find(item => item.id === savingsId);
-                if (!cloudStu || !savItem || cloudStu.balance < addAmount) return;
-
-                cloudStu.balance -= addAmount;
-                savItem.principal += addAmount;
-
-                state.transactions.push({
-                    id: `tx_topup_${Date.now()}`,
-                    studentId: cloudStu.id,
-                    studentName: cloudStu.name,
-                    type: 'out',
-                    amount: addAmount,
-                    counterparty: savItem.productName,
-                    memo: '정기적금 추가 납입',
-                    timestamp: timeStr
-                });
+            state.transactions.unshift({
+                id: `tx_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+                studentId: stu.id,
+                memo: memo || (isDeposit ? '입금' : '출금'),
+                amount: won,
+                direction: isDeposit ? 'in' : 'out',
+                time: nowText
             });
 
-            showToast('꿈나무 정기적금에 5,000원을 추가로 납입했습니다!');
+            saveAppState();
+            renderAll();
         }
 
-        async function claimSavings(savingsId, isMatureClaim) {
-            const student = getCurrentStudent();
-            const timeStr = getCurrentTimeStr();
-            let payoutAmount = 0;
-
-            await syncStateToCloud((state) => {
-                const cloudStu = state.students.find(s => s.id === student.id);
-                const savIndex = (state.savings || []).findIndex(item => item.id === savingsId);
-                if (!cloudStu || savIndex === -1) return;
-
-                const savItem = state.savings[savIndex];
-                const interest = isMatureClaim ? Math.round(savItem.principal * savItem.rate) : 0;
-                payoutAmount = savItem.principal + interest;
-
-                cloudStu.balance += payoutAmount;
-                state.savings.splice(savIndex, 1);
-
-                state.transactions.push({
-                    id: `tx_claim_${Date.now()}`,
-                    studentId: cloudStu.id,
-                    studentName: cloudStu.name,
-                    type: 'in',
-                    amount: payoutAmount,
-                    counterparty: savItem.productName,
-                    memo: isMatureClaim ? `만기 해지 (원금+이자 ${formatMoney(interest)}원)` : '중도 해지 (원금 반환)',
-                    timestamp: timeStr
-                });
-            });
-
-            if (isMatureClaim) {
-                showToast(`🎉 만기 축하합니다! 총 ${formatMoney(payoutAmount)}원이 입금되었습니다.`);
-            } else {
-                showToast(`중도 해지되어 원금 ${formatMoney(payoutAmount)}원이 반환되었습니다.`);
-            }
-        }
-
-        async function payDemandDepositInterest() {
-            const DEMAND_RATE = 0.01;
-            const timeStr = getCurrentTimeStr();
-            const nowId = Date.now();
-            let paidCount = 0;
-
-            await syncStateToCloud((state) => {
-                (state.students || []).forEach((stu, idx) => {
-                    const interest = Math.round((stu.balance * DEMAND_RATE) / 10) * 10;
-                    if (interest > 0) {
-                        stu.balance += interest;
-                        paidCount++;
-                        state.transactions.push({
-                            id: `tx_demand_int_${nowId}_${idx}`,
-                            studentId: stu.id,
-                            studentName: stu.name,
-                            type: 'in',
-                            amount: interest,
-                            counterparty: '우리반 중앙은행 (보통예금 이자)',
-                            memo: '입출금 자유통장 정기 이자 (연 1%)',
-                            timestamp: timeStr
-                        });
-                    }
-                });
-            });
-
-            if (paidCount > 0) {
-                showToast(`총 ${paidCount}명에게 보통예금 이자(1%)가 입금되었습니다!`);
-            } else {
-                showToast('이자를 지급할 잔액 보유 학생이 없습니다.');
-            }
-        }
-
-        async function matureAllSavings() {
-            const activeCount = (appState.savings || []).filter(s => s.status === 'active').length;
-            if (activeCount === 0) {
-                showToast('현재 만기 승인할 진행 중인 예·적금이 없습니다.');
-                return;
-            }
-
-            await syncStateToCloud((state) => {
-                (state.savings || []).forEach(s => {
-                    if (s.status === 'active') s.status = 'matured';
-                });
-            });
-
-            showToast(`${activeCount}건의 예·적금이 만기 처리되었습니다! 학생들이 이자를 수령할 수 있습니다.`);
-        }
-
-        function renderTeacherSavingsManager() {
-            const container = document.getElementById('adminSavingsList');
-            if (!container) return;
-
-            const savingsList = appState.savings || [];
-            if (savingsList.length === 0) {
-                container.innerHTML = `<p class="text-[11px] text-amber-800/70 bg-white/70 rounded-xl p-3 text-center">현재 가입된 예·적금 상품이 없습니다.</p>`;
-                return;
-            }
-
-            container.innerHTML = savingsList.map(item => {
-                const stu = appState.students.find(s => s.id === item.studentId);
-                const stuName = stu ? stu.name : (item.studentName || '학생');
-                const matured = isSavingsMatured(item);
-                const joinedLabel = item.joinedAt || item.createdAt || '-';
-                const dateVal = item.maturityDate || getTodayIsoDateStr();
-
-                return `
-                    <div class="bg-white rounded-xl border border-amber-200/90 p-2.5 space-y-2 text-xs">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <p class="font-bold text-slate-800">
-                                    ${stuName} <span class="text-slate-400 font-medium">·</span>
-                                    <span class="text-blue-700">${item.productName}</span>
-                                </p>
-                                <p class="text-[11px] text-slate-500 mt-0.5">
-                                    원금 <strong>${formatMoney(item.principal)}원</strong> · 가입일시: <span class="font-mono text-slate-700">${joinedLabel}</span>
-                                </p>
-                            </div>
-                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${matured ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-800'}">
-                                ${matured ? '만기 도래' : '진행 중'}
-                            </span>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-slate-100">
-                            <span class="text-[10px] font-semibold text-slate-500">만기일:</span>
-                            <input type="date" id="matDate_${item.id}" value="${dateVal}" class="border border-slate-200 rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-700 focus:outline-none focus:ring-1 focus:ring-amber-500">
-                            <button type="button" onclick="setIndividualMaturityDate('${item.id}')" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-2 py-1 rounded-lg text-[10px] transition">
-                                만기일 저장
-                            </button>
-                            <button type="button" onclick="toggleIndividualMaturityStatus('${item.id}')" class="ml-auto ${matured ? 'bg-slate-100 hover:bg-slate-200 text-slate-700' : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700'} font-bold px-2 py-1 rounded-lg text-[10px] transition">
-                                ${matured ? '진행중으로 변경' : '즉시 만기'}
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        async function setIndividualMaturityDate(savingsId) {
-            const dateInput = document.getElementById(`matDate_${savingsId}`);
-            const chosenDate = dateInput ? dateInput.value : '';
-            if (!chosenDate) {
-                showToast('만기일을 선택해 주세요.');
-                return;
-            }
-
-            const todayStr = getTodayIsoDateStr();
-            await syncStateToCloud((state) => {
-                const target = (state.savings || []).find(s => s.id === savingsId);
-                if (!target) return;
-                target.maturityDate = chosenDate;
-                target.status = chosenDate <= todayStr ? 'matured' : 'active';
-            });
-
-            showToast(`만기일이 ${chosenDate}로 설정되었습니다!`);
-        }
-
-        async function toggleIndividualMaturityStatus(savingsId) {
-            const todayStr = getTodayIsoDateStr();
-            let nextStatusLabel = '';
-
-            await syncStateToCloud((state) => {
-                const target = (state.savings || []).find(s => s.id === savingsId);
-                if (!target) return;
-                const currentlyMatured = isSavingsMatured(target);
-                if (currentlyMatured) {
-                    target.status = 'active';
-                    if (!target.maturityDate || target.maturityDate <= todayStr) {
-                        const tomorrow = new Date();
-                        tomorrow.setDate(tomorrow.getDate() + 1);
-                        const yyyy = tomorrow.getFullYear();
-                        const mm = String(tomorrow.getMonth() + 1).padStart(2, '0');
-                        const dd = String(tomorrow.getDate()).padStart(2, '0');
-                        target.maturityDate = `${yyyy}-${mm}-${dd}`;
-                    }
-                    nextStatusLabel = '진행 중';
-                } else {
-                    target.status = 'matured';
-                    target.maturityDate = todayStr;
-                    nextStatusLabel = '만기 도래';
-                }
-            });
-
-            if (nextStatusLabel) {
-                showToast(`해당 예·적금이 '${nextStatusLabel}' 상태로 변경되었습니다.`);
-            }
-        }
-
-        function setFilter(filterType) {
-            currentFilter = filterType;
-            ['all', 'in', 'out'].forEach(f => {
-                const btn = document.getElementById(`filter-${f}`);
-                if (f === filterType) {
+        function setFilter(filter) {
+            txFilter = filter;
+            ['all', 'in', 'out'].forEach((key) => {
+                const btn = document.getElementById(`filter-${key}`);
+                if (!btn) return;
+                if (key === filter) {
                     btn.className = 'px-2 py-1 rounded-md bg-white text-slate-800 shadow-xs';
                 } else {
                     btn.className = 'px-2 py-1 rounded-md text-slate-500 hover:text-slate-700';
                 }
             });
-            renderStudentDashboard();
+            renderTransactions();
         }
 
-        function copyAccountNumber() {
-            const acc = getCurrentStudent().accountNumber;
-            const tempInput = document.createElement('input');
-            tempInput.value = acc;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-            showToast(`계좌번호(${acc})가 복사되었습니다!`);
-        }
+        function renderTransactions() {
+            const stu = getCurrentStudent();
+            const listEl = document.getElementById('transactionList');
+            if (!stu || !listEl) return;
 
-        function openTransferModal() {
-            const student = getCurrentStudent();
-            document.getElementById('modalAvailableBalance').textContent = `${formatMoney(student.balance)}원`;
-            
-            const recipientSelect = document.getElementById('transferRecipient');
-            const others = appState.students.filter(s => s.id !== student.id);
-            recipientSelect.innerHTML = others.map(s => 
-                `<option value="${s.id}">${s.name} (${s.accountNumber})</option>`
-            ).join('');
-
-            document.getElementById('transferAmount').value = '';
-            document.getElementById('transferMemo').value = '';
-            document.getElementById('transferModal').classList.remove('hidden');
-        }
-
-        function addTransferAmount(val) {
-            const input = document.getElementById('transferAmount');
-            input.value = (Number(input.value) || 0) + val;
-        }
-
-        function setMaxTransferAmount() {
-            document.getElementById('transferAmount').value = getCurrentStudent().balance;
-        }
-
-        async function processTransfer() {
-            const sender = getCurrentStudent();
-            const recipientId = document.getElementById('transferRecipient').value;
-            const recipient = appState.students.find(s => s.id === recipientId);
-            const amount = Number(document.getElementById('transferAmount').value);
-            const memo = document.getElementById('transferMemo').value.trim() || '친구에게 송금';
-
-            if (!recipient) {
-                showToast('받는 친구를 선택해 주세요.');
-                return;
-            }
-            if (!amount || amount <= 0) {
-                showToast('올바른 금액을 입력해 주세요.');
-                return;
-            }
-            if (amount > sender.balance) {
-                showToast('통장 잔액이 부족합니다!');
-                return;
-            }
-
-            closeModal('transferModal');
-            const timeStr = getCurrentTimeStr();
-            const txBaseId = Date.now();
-
-            await syncStateToCloud((state) => {
-                const cloudSender = state.students.find(s => s.id === sender.id);
-                const cloudRecipient = state.students.find(s => s.id === recipient.id);
-                if (!cloudSender || !cloudRecipient || cloudSender.balance < amount) return;
-
-                cloudSender.balance -= amount;
-                cloudRecipient.balance += amount;
-
-                state.transactions.push({
-                    id: `tx_${txBaseId}_out`,
-                    studentId: cloudSender.id,
-                    studentName: cloudSender.name,
-                    type: 'out',
-                    amount: amount,
-                    counterparty: `${cloudRecipient.name}에게 송금`,
-                    memo: memo,
-                    timestamp: timeStr
-                });
-
-                state.transactions.push({
-                    id: `tx_${txBaseId}_in`,
-                    studentId: cloudRecipient.id,
-                    studentName: cloudRecipient.name,
-                    type: 'in',
-                    amount: amount,
-                    counterparty: `${cloudSender.name}로부터 입금`,
-                    memo: memo,
-                    timestamp: timeStr
-                });
-            });
-
-            showToast(`${recipient.name}님에게 ${formatMoney(amount)}원을 보냈습니다!`);
-        }
-
-        function openQrOrRequestModal() {
-            const student = getCurrentStudent();
-            const myTxs = appState.transactions.filter(t => t.studentId === student.id);
+            const studentTxs = state.transactions.filter((tx) => tx.studentId === stu.id);
             let totalIn = 0;
             let totalOut = 0;
-            myTxs.forEach(t => {
-                if (t.type === 'in') totalIn += t.amount;
-                else totalOut += t.amount;
+
+            studentTxs.forEach((tx) => {
+                const amt = Math.abs(Number(tx.amount || 0));
+                if (isDepositTransaction(tx)) totalIn += amt;
+                else totalOut += amt;
             });
 
-            const saveRate = totalIn > 0 ? Math.max(0, Math.round(((totalIn - totalOut) / totalIn) * 100)) : 0;
-            let advice = "아직 거래 내역이 많지 않네요! 계획적인 소비를 시작해 보세요.";
-            if (saveRate >= 70) advice = "훌륭한 저축왕이에요! 수입의 대부분을 잘 아끼고 모으고 있네요. 👏";
-            else if (saveRate >= 40) advice = "수입과 지출의 균형이 아주 좋아요! 필요한 곳에만 알뜰하게 쓰고 있어요. 👍";
-            else if (totalOut > 0) advice = "지출이 조금 많은 편이에요! 다음 주에는 꼭 필요한 물건인지 한 번 더 생각해 볼까요? 💡";
+            document.getElementById('totalIncomeDisplay').textContent = `+${totalIn.toLocaleString('ko-KR')}원`;
+            document.getElementById('totalExpenseDisplay').textContent = `-${totalOut.toLocaleString('ko-KR')}원`;
 
-            document.getElementById('reportContent').innerHTML = `
-                <p><strong>${student.name}</strong> 학생의 현재 잔액은 <span class="text-blue-600 font-bold">${formatMoney(student.balance)}원</span>입니다.</p>
-                <div class="bg-white p-3 rounded-xl border border-slate-200 space-y-1 text-xs">
-                    <div class="flex justify-between"><span>누적 입금액:</span><span class="font-bold text-emerald-600">+${formatMoney(totalIn)}원</span></div>
-                    <div class="flex justify-between"><span>누적 출금액:</span><span class="font-bold text-rose-600">-${formatMoney(totalOut)}원</span></div>
-                    <div class="flex justify-between pt-1 border-t border-slate-100"><span>현재 저축률:</span><span class="font-bold text-blue-600">${saveRate}%</span></div>
-                </div>
-                <p class="text-xs text-slate-600 bg-amber-50 p-2.5 rounded-xl border border-amber-100">${advice}</p>
-            `;
-            document.getElementById('summaryModal').classList.remove('hidden');
+            const filtered = studentTxs.filter((tx) => {
+                const deposit = isDepositTransaction(tx);
+                if (txFilter === 'in') return deposit;
+                if (txFilter === 'out') return !deposit;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 py-8 text-center">거래 내역이 없습니다.</p>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered
+                .map((tx) => {
+                    const deposit = isDepositTransaction(tx);
+                    const amountText = `${deposit ? '+' : '-'}${Math.abs(Number(tx.amount || 0)).toLocaleString('ko-KR')}원`;
+                    const colorClass = deposit ? 'text-emerald-600' : 'text-rose-600';
+                    const badgeClass = deposit ? 'bg-emerald-50 text-emerald-600' : 'bg-rose-50 text-rose-600';
+                    return `
+                        <div class="py-3 flex items-center justify-between gap-3">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="w-7 h-7 rounded-full ${badgeClass} font-black text-xs flex items-center justify-center shrink-0">
+                                    ${deposit ? '+' : '-'}
+                                </span>
+                                <div class="min-w-0">
+                                    <p class="text-xs font-bold text-slate-800 truncate">${tx.memo}</p>
+                                    <p class="text-[11px] text-slate-400">${tx.time || ''}</p>
+                                </div>
+                            </div>
+                            <span class="text-xs font-black shrink-0 ${colorClass}">${amountText}</span>
+                        </div>
+                    `;
+                })
+                .join('');
+        }
+
+        function getHoldingQty(studentId, stockId) {
+            return Math.max(0, Number(state.holdings?.[studentId]?.[stockId] || 0));
+        }
+
+        function setHoldingQty(studentId, stockId, qty) {
+            if (!state.holdings[studentId]) state.holdings[studentId] = {};
+            state.holdings[studentId][stockId] = Math.max(0, Math.floor(Number(qty || 0)));
+        }
+
+        function renderStudentAccount() {
+            const stu = getCurrentStudent();
+            if (!stu) return;
+            document.getElementById('loggedInStudentBadge').textContent = stu.name;
+            document.getElementById('displayStudentName').textContent = stu.name;
+            document.getElementById('displayAccountNum').textContent = stu.accountNo;
+            document.getElementById('displayBalance').textContent = Number(stu.balance || 0).toLocaleString('ko-KR');
+            const estInterest = Math.floor(Number(stu.balance || 0) * 0.01);
+            document.getElementById('displayDemandInterest').textContent = `+${estInterest.toLocaleString('ko-KR')}원`;
+
+            const stocksSec = document.getElementById('activeStocksSection');
+            const stocksList = document.getElementById('myStocksList');
+            const owned = state.stocks
+                .map((stk) => ({ stk, qty: getHoldingQty(stu.id, stk.id) }))
+                .filter((item) => item.qty > 0);
+
+            if (owned.length > 0) {
+                stocksSec.classList.remove('hidden');
+                stocksList.innerHTML = owned
+                    .map(({ stk, qty }) => `
+                        <div class="flex items-center justify-between text-xs py-1">
+                            <span class="font-bold text-emerald-950">${stk.name}</span>
+                            <span class="font-extrabold text-emerald-700">${qty}주 · ${(qty * stk.price).toLocaleString('ko-KR')}원</span>
+                        </div>
+                    `)
+                    .join('');
+            } else {
+                stocksSec.classList.add('hidden');
+            }
+
+            renderTransactions();
         }
 
         function handleTeacherModeClick() {
-            if (isTeacherMode) {
-                setTeacherMode(false);
-            } else {
-                document.getElementById('pinInput').value = '';
-                document.getElementById('pinModal').classList.remove('hidden');
-                setTimeout(() => document.getElementById('pinInput').focus(), 100);
+            const isTeacherVisible = !document.getElementById('teacherView').classList.contains('hidden');
+            if (isTeacherVisible) {
+                document.getElementById('teacherView').classList.add('hidden');
+                renderAll();
+                return;
             }
+            document.getElementById('teacherPinInput').value = '';
+            document.getElementById('teacherPinError').classList.add('hidden');
+            document.getElementById('teacherAuthModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('teacherPinInput')?.focus(), 50);
+        }
+
+        function closeTeacherAuthModal() {
+            document.getElementById('teacherAuthModal').classList.add('hidden');
         }
 
         function verifyTeacherPin() {
-            const inputPin = document.getElementById('pinInput').value.trim();
-            const correctPin = appState.teacherPin || '1234';
-
-            if (inputPin === correctPin) {
-                closeModal('pinModal');
-                setTeacherMode(true);
-                showToast('선생님 모드로 전환되었습니다.');
+            const pin = (document.getElementById('teacherPinInput')?.value || '').trim();
+            if (pin === String(state.teacherPin || '1234')) {
+                closeTeacherAuthModal();
+                document.getElementById('studentLoginView').classList.add('hidden');
+                document.getElementById('studentView').classList.add('hidden');
+                document.getElementById('studentSelectorBar').classList.add('hidden');
+                document.getElementById('teacherView').classList.remove('hidden');
+                renderTeacherPanel();
             } else {
-                showToast('비밀번호가 일치하지 않습니다!');
-                document.getElementById('pinInput').value = '';
-                document.getElementById('pinInput').focus();
+                document.getElementById('teacherPinError').classList.remove('hidden');
             }
-        }
-
-        function setTeacherMode(active) {
-            isTeacherMode = active;
-            const studentView = document.getElementById('studentView');
-            const studentLoginView = document.getElementById('studentLoginView');
-            const teacherView = document.getElementById('teacherView');
-            const selectorBar = document.getElementById('studentSelectorBar');
-            const modeBtn = document.getElementById('modeToggleBtn');
-            const modeBtnText = document.getElementById('modeBtnText');
-            const modeBtnIcon = document.getElementById('modeBtnIcon');
-
-            if (isTeacherMode) {
-                studentView.classList.add('hidden');
-                studentLoginView.classList.add('hidden');
-                teacherView.classList.remove('hidden');
-                selectorBar.classList.add('hidden');
-                modeBtn.className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-amber-100 text-amber-800 hover:bg-amber-200 transition flex items-center gap-1';
-                modeBtnText.textContent = '학생 모드로 복귀';
-                modeBtnIcon.setAttribute('data-lucide', 'unlock');
-                renderTeacherDashboard();
-            } else {
-                teacherView.classList.add('hidden');
-                modeBtn.className = 'px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition flex items-center gap-1';
-                modeBtnText.textContent = '선생님 모드';
-                modeBtnIcon.setAttribute('data-lucide', 'lock');
-                if (authenticatedStudentId) {
-                    showAuthenticatedStudentScreen();
-                    renderStudentDashboard();
-                } else {
-                    showStudentLoginScreen();
-                }
-            }
-            lucide.createIcons();
-        }
-
-        function openChangePinModal() {
-            document.getElementById('newPinInput').value = '';
-            document.getElementById('changePinModal').classList.remove('hidden');
-        }
-
-        async function saveNewPin() {
-            const newPin = document.getElementById('newPinInput').value.trim();
-            if (newPin.length < 4) {
-                showToast('비밀번호는 4자리 이상으로 설정해 주세요.');
-                return;
-            }
-            await syncStateToCloud((state) => {
-                state.teacherPin = newPin;
-            });
-            closeModal('changePinModal');
-            showToast('선생님 비밀번호가 변경되었습니다!');
         }
 
         function setAdminActionType(type) {
-            adminActionType = type;
+            adminActionType = type === 'withdraw' ? 'withdraw' : 'deposit';
             const depBtn = document.getElementById('adminTypeDeposit');
             const witBtn = document.getElementById('adminTypeWithdraw');
-
-            if (type === 'deposit') {
+            if (adminActionType === 'deposit') {
                 depBtn.className = 'py-2 rounded-xl font-bold text-xs border-2 border-blue-600 bg-blue-50 text-blue-700 flex items-center justify-center gap-1';
                 witBtn.className = 'py-2 rounded-xl font-bold text-xs border border-slate-200 bg-white text-slate-500 flex items-center justify-center gap-1';
             } else {
-                witBtn.className = 'py-2 rounded-xl font-bold text-xs border-2 border-rose-600 bg-rose-50 text-rose-700 flex items-center justify-center gap-1';
                 depBtn.className = 'py-2 rounded-xl font-bold text-xs border border-slate-200 bg-white text-slate-500 flex items-center justify-center gap-1';
+                witBtn.className = 'py-2 rounded-xl font-bold text-xs border-2 border-rose-600 bg-rose-50 text-rose-700 flex items-center justify-center gap-1';
             }
         }
 
         function fillAdminPreset(amount, memo) {
-            document.getElementById('adminAmount').value = amount;
+            const amt = Number(amount || 0);
+            setAdminActionType(amt >= 0 ? 'deposit' : 'withdraw');
+            document.getElementById('adminAmount').value = String(Math.abs(amt));
             document.getElementById('adminMemo').value = memo;
-            setAdminActionType(memo.includes('세금') ? 'withdraw' : 'deposit');
         }
 
-        function renderTeacherDashboard() {
-            const targetSelect = document.getElementById('adminTargetStudent');
-            targetSelect.innerHTML = `<option value="ALL">📢 우리반 학생 전체 (${appState.students.length}명 일괄)</option>` +
-                appState.students.map(s => `<option value="${s.id}">${s.name} (잔액: ${formatMoney(s.balance)}원)</option>`).join('');
-
-            const stockSelect = document.getElementById('adminStockTarget');
-            if (stockSelect) {
-                const stocks = appState.stocks || DEFAULT_STOCKS;
-                stockSelect.innerHTML = stocks.map(stk =>
-                    `<option value="${stk.id}">${stk.name} (${formatMoney(stk.price)}원)</option>`
-                ).join('');
+        function renderTeacherPanel() {
+            const targetSel = document.getElementById('adminTargetStudent');
+            if (targetSel) {
+                targetSel.innerHTML = `
+                    <option value="ALL">📢 우리반 학생 전체 (일괄 처리)</option>
+                    ${state.students.map((s) => `<option value="${s.id}">${s.name} (${s.accountNo})</option>`).join('')}
+                `;
             }
-
-            renderTeacherSavingsManager();
-
-            const listEl = document.getElementById('adminStudentList');
-            listEl.innerHTML = appState.students.map(s => `
-                <div class="py-2.5 flex items-center justify-between">
-                    <div>
-                        <div class="flex items-center gap-1.5">
-                            <p class="text-sm font-bold text-slate-800">${s.name}</p>
-                            <span class="text-[10px] px-1.5 py-0.5 rounded ${s.pin ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-400'} font-semibold">
-                                ${s.pin ? '비번설정됨' : '미설정'}
-                            </span>
-                        </div>
-                        <p class="text-[11px] text-slate-400 font-mono">${s.accountNumber}</p>
-                    </div>
-                    <div class="flex items-center gap-1">
-                        <span class="text-sm font-extrabold text-blue-600 mr-1">${formatMoney(s.balance)}원</span>
-                        <button onclick="inspectStudent('${s.id}')" class="text-[11px] bg-slate-100 hover:bg-slate-200 text-slate-600 px-2 py-1 rounded-md font-semibold">
-                            통장보기
-                        </button>
-                        <button onclick="resetStudentPin('${s.id}')" title="학생 비밀번호 초기화" class="text-[11px] bg-amber-50 hover:bg-amber-100 text-amber-700 px-1.5 py-1 rounded-md font-semibold">
-                            비번초기화
-                        </button>
-                        <button onclick="deleteStudent('${s.id}')" title="학생 삭제" class="text-[11px] bg-rose-50 hover:bg-rose-100 text-rose-600 p-1 rounded-md transition">
-                            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                        </button>
-                    </div>
-                </div>
-            `).join('');
-
-            const allTxEl = document.getElementById('adminAllTransactionsList');
-            const recentAll = appState.transactions.slice().reverse().slice(0, 30);
-            if (recentAll.length === 0) {
-                allTxEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-6">거래 기록이 없습니다.</p>`;
-            } else {
-                allTxEl.innerHTML = recentAll.map(tx => {
-                    const stu = appState.students.find(s => s.id === tx.studentId);
-                    const stuName = stu ? stu.name : (tx.studentName || '학생');
-                    const isIn = tx.type === 'in';
-                    return `
-                        <div class="py-2 flex items-center justify-between text-xs">
-                            <div>
-                                <span class="font-bold text-slate-800">${stuName}</span>
-                                <span class="text-slate-500"> · ${tx.counterparty}</span>
-                                <p class="text-[11px] text-slate-400">${tx.memo} (${tx.timestamp})</p>
-                            </div>
-                            <span class="font-bold ${isIn ? 'text-blue-600' : 'text-rose-600'}">
-                                ${isIn ? '+' : '-'}${formatMoney(tx.amount)}원
-                            </span>
-                        </div>
-                    `;
-                }).join('');
+            const stockSel = document.getElementById('adminStockTarget');
+            if (stockSel) {
+                stockSel.innerHTML = state.stocks
+                    .map((stk) => `<option value="${stk.id}">${stk.name} (${stk.price.toLocaleString('ko-KR')}원)</option>`)
+                    .join('');
             }
         }
 
-        function inspectStudent(studentId) {
-            currentStudentId = studentId;
-            authenticatedStudentId = studentId;
-            setTeacherMode(false);
-        }
-
-        async function resetStudentPin(studentId) {
-            const target = appState.students.find(s => s.id === studentId);
-            await syncStateToCloud((state) => {
-                const stu = state.students.find(s => s.id === studentId);
-                if (stu) delete stu.pin;
-            });
-            showToast(`${target ? target.name : '학생'}의 비밀번호가 초기화되었습니다. 다음 접속 시 새로 설정할 수 있습니다.`);
-        }
-
-        async function executeAdminTransaction() {
+        function executeAdminTransaction() {
             const target = document.getElementById('adminTargetStudent').value;
-            const amount = Number(document.getElementById('adminAmount').value);
-            const memo = document.getElementById('adminMemo').value.trim() || (adminActionType === 'deposit' ? '선생님 지급' : '학급 세금/차감');
-
-            if (!amount || amount <= 0) {
-                showToast('금액을 정확히 입력해 주세요.');
+            const amount = Number(document.getElementById('adminAmount').value || 0);
+            const memo = document.getElementById('adminMemo').value.trim() || (adminActionType === 'deposit' ? '입금 지급' : '출금 차감');
+            if (amount <= 0) {
+                showToast('금액을 입력해 주세요.', true);
                 return;
             }
-
-            const timeStr = getCurrentTimeStr();
-            let count = 0;
-
-            await syncStateToCloud((state) => {
-                const targets = target === 'ALL'
-                    ? state.students
-                    : state.students.filter(s => s.id === target);
-                count = targets.length;
-
-                targets.forEach((stu, idx) => {
-                    if (adminActionType === 'deposit') {
-                        stu.balance += amount;
-                        state.transactions.push({
-                            id: `tx_admin_${Date.now()}_${idx}`,
-                            studentId: stu.id,
-                            studentName: stu.name,
-                            type: 'in',
-                            amount: amount,
-                            counterparty: '선생님 (중앙은행)',
-                            memo: memo,
-                            timestamp: timeStr
-                        });
-                    } else {
-                        const deduct = Math.min(stu.balance, amount);
-                        stu.balance -= deduct;
-                        state.transactions.push({
-                            id: `tx_admin_${Date.now()}_${idx}`,
-                            studentId: stu.id,
-                            studentName: stu.name,
-                            type: 'out',
-                            amount: deduct,
-                            counterparty: '선생님 (중앙은행)',
-                            memo: memo,
-                            timestamp: timeStr
-                        });
-                    }
-                });
-            });
-
+            const list = target === 'ALL' ? state.students : state.students.filter((s) => s.id === target);
+            const dir = adminActionType === 'deposit' ? 'in' : 'out';
+            list.forEach((stu) => recordTransaction(stu.id, memo, amount, dir));
             document.getElementById('adminAmount').value = '';
             document.getElementById('adminMemo').value = '';
-            showToast(`${count}명의 계좌에 ${adminActionType === 'deposit' ? '입금' : '출금'} 처리가 완료되었습니다.`);
+            showToast(dir === 'in' ? '입금이 반영되었습니다.' : '출금이 반영되었습니다.');
         }
 
-        function openAddStudentModal() {
-            document.getElementById('newStudentName').value = '';
-            document.getElementById('addStudentModal').classList.remove('hidden');
+        function publishStockNews() {
+            const stockId = document.getElementById('adminStockTarget').value;
+            const rate = Number(document.getElementById('adminStockChangeRate').value || 0);
+            const newsText = document.getElementById('adminStockNewsInput').value.trim();
+            const stk = state.stocks.find((s) => s.id === stockId);
+            if (!stk) return;
+
+            stk.changeRate = rate;
+            stk.price = Math.max(100, Math.round((stk.price * (1 + rate / 100)) / 100) * 100);
+            state.stockNews = newsText || `${stk.name} 주가가 ${rate >= 0 ? '+' : ''}${rate}% 변동했습니다!`;
+            selectedStockId = stk.id;
+            saveAppState();
+            renderAll();
+            showToast('주식 뉴스와 주가가 반영되었습니다.');
         }
 
-        async function addNewStudent() {
-            const name = document.getElementById('newStudentName').value.trim();
-            const initBal = Number(document.getElementById('newStudentInitialBalance').value) || 0;
-
-            if (!name) {
-                showToast('학생 이름을 입력해 주세요.');
-                return;
+        function openStockModal() {
+            if (!state.stocks.some((s) => s.id === selectedStockId)) {
+                selectedStockId = 'stk_3';
             }
+            document.getElementById('stockOrderQtyInput').value = '1';
+            renderStockModal();
+            document.getElementById('stockModal').classList.remove('hidden');
+        }
 
-            closeModal('addStudentModal');
+        function closeStockModal() {
+            document.getElementById('stockModal').classList.add('hidden');
+        }
 
-            await syncStateToCloud((state) => {
-                const nextNum = String(state.students.length + 1).padStart(4, '0');
-                const newId = `stu_${Date.now()}`;
+        function selectStockItem(id) {
+            selectedStockId = id;
+            document.getElementById('stockOrderQtyInput').value = '1';
+            renderStockModal();
+        }
 
-                state.students.push({
-                    id: newId,
-                    name: name,
-                    accountNumber: `1004-52-${nextNum}`,
-                    balance: initBal
-                });
+        function setStockOrderSide(side) {
+            stockOrderSide = side === 'sell' ? 'sell' : 'buy';
+            const buyBtn = document.getElementById('stockTabBuy');
+            const sellBtn = document.getElementById('stockTabSell');
+            const execBtn = document.getElementById('stockExecuteOrderBtn');
 
-                if (initBal > 0) {
-                    state.transactions.push({
-                        id: `tx_init_${Date.now()}`,
-                        studentId: newId,
-                        studentName: name,
-                        type: 'in',
-                        amount: initBal,
-                        counterparty: '우리반 중앙은행',
-                        memo: '신규 계좌 개설 지원금',
-                        timestamp: getCurrentTimeStr()
-                    });
+            if (stockOrderSide === 'buy') {
+                buyBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-rose-600 text-white shadow-xs transition';
+                sellBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+                execBtn.textContent = '매수 주문 실행하기';
+                execBtn.className = 'w-full py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm shadow-sm transition active:scale-98';
+            } else {
+                buyBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-white text-slate-600 border border-slate-200 hover:bg-slate-50 transition';
+                sellBtn.className = 'py-2.5 rounded-xl text-xs font-extrabold bg-blue-600 text-white shadow-xs transition';
+                execBtn.textContent = '매도 주문 실행하기';
+                execBtn.className = 'w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-sm shadow-sm transition active:scale-98';
+            }
+            updateStockOrderSummary();
+        }
+
+        function stepStockQty(delta) {
+            const inp = document.getElementById('stockOrderQtyInput');
+            const next = Math.max(1, (parseInt(inp.value, 10) || 1) + delta);
+            inp.value = String(next);
+            updateStockOrderSummary();
+        }
+
+        function setMaxStockQty() {
+            const stu = getCurrentStudent();
+            const stk = state.stocks.find((s) => s.id === selectedStockId);
+            const inp = document.getElementById('stockOrderQtyInput');
+            if (!stu || !stk || !inp) return;
+
+            if (stockOrderSide === 'buy') {
+                inp.value = String(Math.max(1, Math.floor(Number(stu.balance || 0) / Math.max(1, stk.price))));
+            } else {
+                inp.value = String(Math.max(1, getHoldingQty(stu.id, stk.id)));
+            }
+            updateStockOrderSummary();
+        }
+
+        function updateStockOrderSummary() {
+            const stk = state.stocks.find((s) => s.id === selectedStockId) || state.stocks[0];
+            const qty = Math.max(1, parseInt(document.getElementById('stockOrderQtyInput').value, 10) || 1);
+            document.getElementById('stockOrderTotal').textContent = (qty * Number(stk.price || 0)).toLocaleString('ko-KR');
+        }
+
+        function renderStockModal() {
+            const stu = getCurrentStudent();
+            if (!stu) return;
+
+            document.getElementById('stockBreakingNewsText').textContent = state.stockNews;
+            document.getElementById('stockAvailableBalance').textContent = `${Number(stu.balance || 0).toLocaleString('ko-KR')}원`;
+
+            const listEl = document.getElementById('stockMarketList');
+            listEl.innerHTML = state.stocks
+                .map((stk) => {
+                    const active = stk.id === selectedStockId;
+                    const rate = Number(stk.changeRate || 0);
+                    const rateLabel = `${rate.toFixed(1)}%`;
+                    const rateColor = rate > 0 ? 'text-rose-600' : rate < 0 ? 'text-blue-600' : 'text-slate-500';
+                    return `
+                        <button type="button" onclick="selectStockItem('${stk.id}')" class="w-full text-left rounded-2xl bg-white px-4 py-3.5 transition flex items-center justify-between gap-3 ${
+                            active ? 'border-2 border-emerald-500 shadow-xs' : 'border border-slate-200 hover:border-slate-300'
+                        }">
+                            <div class="min-w-0">
+                                <p class="text-sm font-extrabold text-slate-900 truncate">${stk.name}</p>
+                                <p class="text-xs text-slate-400 truncate mt-0.5">${stk.sector}</p>
+                            </div>
+                            <div class="text-right shrink-0">
+                                <p class="text-sm font-black text-slate-900">${Number(stk.price || 0).toLocaleString('ko-KR')}원</p>
+                                <span class="inline-block mt-1 px-2 py-0.5 rounded-md bg-slate-100 text-[11px] font-bold ${rateColor}">${rateLabel}</span>
+                            </div>
+                        </button>
+                    `;
+                })
+                .join('');
+
+            const activeStock = state.stocks.find((s) => s.id === selectedStockId) || state.stocks[0];
+            document.getElementById('selectedStockSector').textContent = activeStock.sector;
+            document.getElementById('selectedStockName').textContent = activeStock.name;
+            document.getElementById('selectedStockPrice').textContent = Number(activeStock.price || 0).toLocaleString('ko-KR');
+            document.getElementById('selectedStockOwned').textContent = String(getHoldingQty(stu.id, activeStock.id));
+
+            setStockOrderSide(stockOrderSide);
+            updateStockOrderSummary();
+        }
+
+        function executeStockOrder() {
+            const stu = getCurrentStudent();
+            const stk = state.stocks.find((s) => s.id === selectedStockId);
+            const qty = Math.max(1, parseInt(document.getElementById('stockOrderQtyInput').value, 10) || 1);
+            if (!stu || !stk) return;
+
+            const total = Number(stk.price || 0) * qty;
+            if (stockOrderSide === 'buy') {
+                if (Number(stu.balance || 0) < total) {
+                    showToast('주문 가능 금액이 부족합니다.', true);
+                    return;
                 }
-            });
-
-            showToast(`${name} 학생의 통장이 개설되었습니다!`);
-        }
-
-        function openBulkStudentModal() {
-            document.getElementById('bulkStudentNames').value = '';
-            document.getElementById('bulkStudentModal').classList.remove('hidden');
-        }
-
-        async function processBulkStudents() {
-            const rawText = document.getElementById('bulkStudentNames').value;
-            const initBal = Number(document.getElementById('bulkInitialBalance').value) || 0;
-            const replaceAll = document.getElementById('replaceExistingStudents').checked;
-
-            const names = rawText
-                .split(/[\n,\t]+/)
-                .map(n => n.trim())
-                .filter(n => n.length > 0);
-
-            if (names.length === 0) {
-                showToast('등록할 학생 이름을 입력해 주세요.');
-                return;
-            }
-
-            closeModal('bulkStudentModal');
-            const timeStr = getCurrentTimeStr();
-            const baseTime = Date.now();
-
-            await syncStateToCloud((state) => {
-                if (replaceAll) {
-                    state.students = [];
-                    state.savings = [];
-                    state.holdings = [];
-                    state.transactions = [];
+                setHoldingQty(stu.id, stk.id, getHoldingQty(stu.id, stk.id) + qty);
+                recordTransaction(stu.id, `${stk.name} ${qty}주 매수`, total, 'out');
+                showToast(`${stk.name} ${qty}주 매수 완료!`);
+            } else {
+                const owned = getHoldingQty(stu.id, stk.id);
+                if (owned < qty) {
+                    showToast('보유 수량이 부족합니다.', true);
+                    return;
                 }
-
-                const startIndex = state.students.length;
-                names.forEach((name, idx) => {
-                    const numStr = String(startIndex + idx + 1).padStart(4, '0');
-                    const newId = `stu_${baseTime}_${idx}`;
-
-                    state.students.push({
-                        id: newId,
-                        name: name,
-                        accountNumber: `1004-52-${numStr}`,
-                        balance: initBal
-                    });
-
-                    if (initBal > 0) {
-                        state.transactions.push({
-                            id: `tx_init_${baseTime}_${idx}`,
-                            studentId: newId,
-                            studentName: name,
-                            type: 'in',
-                            amount: initBal,
-                            counterparty: '우리반 중앙은행',
-                            memo: '학기 초 기본 지원금',
-                            timestamp: timeStr
-                        });
-                    }
-                });
-            });
-
-            if (appState.students.length > 0) {
-                currentStudentId = appState.students[0].id;
+                setHoldingQty(stu.id, stk.id, owned - qty);
+                recordTransaction(stu.id, `${stk.name} ${qty}주 매도 입금`, total, 'in');
+                showToast(`${stk.name} ${qty}주 매도 입금 완료!`);
             }
-            showToast(`총 ${names.length}명의 학생 통장이 일괄 개설되었습니다!`);
+            renderStockModal();
         }
 
-        async function deleteStudent(studentId) {
-            if (appState.students.length <= 1) {
-                showToast('최소 1명의 학생 계좌는 유지되어야 합니다.');
-                return;
+        function renderAll() {
+            renderLoginSelect();
+            if (!document.getElementById('teacherView').classList.contains('hidden')) {
+                renderTeacherPanel();
+            } else if (state.loggedInStudentId) {
+                document.getElementById('studentLoginView').classList.add('hidden');
+                document.getElementById('studentView').classList.remove('hidden');
+                document.getElementById('studentSelectorBar').classList.remove('hidden');
+                renderStudentAccount();
+            } else {
+                document.getElementById('studentLoginView').classList.remove('hidden');
+                document.getElementById('studentView').classList.add('hidden');
+                document.getElementById('studentSelectorBar').classList.add('hidden');
             }
-            const target = appState.students.find(s => s.id === studentId);
-            await syncStateToCloud((state) => {
-                state.students = state.students.filter(s => s.id !== studentId);
-                state.savings = (state.savings || []).filter(s => s.studentId !== studentId);
-                state.holdings = (state.holdings || []).filter(h => h.studentId !== studentId);
-                state.transactions = state.transactions.filter(t => t.studentId !== studentId);
-            });
-            showToast(`${target ? target.name : '학생'} 계좌가 삭제되었습니다.`);
+            if (typeof lucide !== 'undefined') {
+                lucide.createIcons();
+            }
         }
 
-        function openResetConfirmModal() {
-            document.getElementById('resetConfirmModal').classList.remove('hidden');
-        }
-
-        async function confirmResetAllData() {
-            closeModal('resetConfirmModal');
-            const currentPin = appState.teacherPin || '1234';
-            await syncStateToCloud((state) => {
-                const fresh = JSON.parse(JSON.stringify(DEFAULT_DATA));
-                state.teacherPin = currentPin;
-                state.students = fresh.students;
-                state.savings = [];
-                state.stocks = JSON.parse(JSON.stringify(DEFAULT_STOCKS));
-                state.holdings = [];
-                state.latestStockNews = fresh.latestStockNews;
-                state.transactions = fresh.transactions;
-            });
-            currentStudentId = 'stu_1';
-            authenticatedStudentId = null;
-            showToast('모든 계좌와 주식·거래 내역이 초기 상태로 복구되었습니다.');
-        }
-
-        function closeModal(modalId) {
-            document.getElementById(modalId).classList.add('hidden');
-        }
-
-        Object.assign(window, {
-            copyClassShareLink,
-            forcePushStateToCloud,
-            openImportRosterModal,
-            applyManualRosterLink,
-            onLoginStudentSelectChange,
-            handleStudentLogin,
-            logoutStudent,
-            copyAccountNumber,
-            openTransferModal,
-            addTransferAmount,
-            setMaxTransferAmount,
-            processTransfer,
-            openSavingsModal,
-            selectSavingsProduct,
-            setSavingsQuickAmount,
-            updateInterestPreview,
-            subscribeSavingsProduct,
-            topUpInstallment,
-            claimSavings,
-            payDemandDepositInterest,
-            matureAllSavings,
-            setIndividualMaturityDate,
-            toggleIndividualMaturityStatus,
-            openStockModal,
-            selectStockForOrder,
-            setStockOrderSide,
-            adjustStockQty,
-            setMaxStockQty,
-            updateStockOrderSummary,
-            executeStockOrder,
-            fillStockNewsPreset,
-            executeStockMarketUpdate,
-            syncRealKoreanStockMarket,
-            applyManualKospiRate,
-            openQrOrRequestModal,
-            setFilter,
-            handleTeacherModeClick,
-            verifyTeacherPin,
-            openChangePinModal,
-            saveNewPin,
-            setAdminActionType,
-            fillAdminPreset,
-            inspectStudent,
-            resetStudentPin,
-            executeAdminTransaction,
-            openAddStudentModal,
-            addNewStudent,
-            openBulkStudentModal,
-            processBulkStudents,
-            deleteStudent,
-            openResetConfirmModal,
-            confirmResetAllData,
-            closeModal
-        });
-
-        window.onload = () => {
-            initCloudSync();
-        };
+        window.addEventListener('DOMContentLoaded', renderAll);
     </script>
 </body>
 </html>
